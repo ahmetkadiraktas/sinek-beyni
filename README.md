@@ -4,7 +4,7 @@
 
 It is not a fly brain simulation. We chose the mechanisms ourselves (including the extra "uncertainty dopamine" that makes the fly addicted), image features are not real odors, and many differences are within noise. Every number below comes from `SONUCLAR.md`, which also lists the claims we later retracted. Code comments and documents are in Turkish.
 
-Video: "Bir Sineğin Beynini Reels Bağımlısı Yaptım" (YouTube, Kadir Aktaş kanalı). Bağlantı video yayımlanınca buraya eklenecek. Bu repo o videoda anlatılan deneylerin kodu ve sonuçlarıdır.
+Video: ["Bir Sineğin Beynini Reels Bağımlısı Yaptım"](https://youtu.be/1jTs3VNdQcA) (YouTube, Kadir Aktaş kanalı). Bu repo o videoda anlatılan deneylerin kodu ve sonuçlarıdır.
 
 ## Bu proje ne, ne değil
 
