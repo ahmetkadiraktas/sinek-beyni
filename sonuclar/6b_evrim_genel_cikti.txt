@@ -1,0 +1,30 @@
+bizim   t0  doğrulama (8 çift) %98.1 -> %98.6  değişen KC 556
+      american pit bull terrier / staffordshir   test %78.6 -> %79.1
+      Birman / Ragdoll                           test %81.7 -> %81.7
+      British Shorthair / Russian Blue           test %84.9 -> %84.9
+      Bengal / Egyptian Mau                      test %85.3 -> %84.4
+bizim   t1  doğrulama (8 çift) %97.9 -> %99.2  değişen KC 835
+      american pit bull terrier / staffordshir   test %78.6 -> %79.7
+      Birman / Ragdoll                           test %81.7 -> %81.3
+      British Shorthair / Russian Blue           test %84.9 -> %84.6
+      Bengal / Egyptian Mau                      test %85.3 -> %85.6
+bizim   t2  doğrulama (8 çift) %97.0 -> %98.8  değişen KC 774
+      american pit bull terrier / staffordshir   test %78.6 -> %79.2
+      Birman / Ragdoll                           test %81.7 -> %82.1
+      British Shorthair / Russian Blue           test %84.9 -> %84.6
+      Bengal / Egyptian Mau                      test %85.3 -> %85.6
+gercek  t0  doğrulama (8 çift) %96.1 -> %98.1  değişen KC 1001
+      american pit bull terrier / staffordshir   test %78.5 -> %78.7
+      Birman / Ragdoll                           test %80.2 -> %79.4
+      British Shorthair / Russian Blue           test %82.9 -> %83.5
+      Bengal / Egyptian Mau                      test %83.7 -> %83.9
+gercek  t1  doğrulama (8 çift) %97.0 -> %98.2  değişen KC 971
+      american pit bull terrier / staffordshir   test %78.5 -> %77.7
+      Birman / Ragdoll                           test %80.2 -> %80.2
+      British Shorthair / Russian Blue           test %82.9 -> %83.1
+      Bengal / Egyptian Mau                      test %83.7 -> %83.4
+gercek  t2  doğrulama (8 çift) %96.1 -> %97.6  değişen KC 1019
+      american pit bull terrier / staffordshir   test %78.5 -> %78.4
+      Birman / Ragdoll                           test %80.2 -> %80.1
+      British Shorthair / Russian Blue           test %82.9 -> %82.9
+      Bengal / Egyptian Mau                      test %83.7 -> %83.1

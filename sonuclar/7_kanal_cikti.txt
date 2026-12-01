@@ -1,0 +1,20 @@
+american pit bull terrier / staffo    56 kanal  varsayılan %79.6  evrim ayarı %79.9  lojistik %86.3
+american pit bull terrier / staffo   128 kanal  varsayılan %73.6  evrim ayarı %62.6  lojistik %84.8
+american pit bull terrier / staffo   256 kanal  varsayılan %63.3  evrim ayarı %51.1  lojistik %81.1
+american pit bull terrier / staffo   512 kanal  varsayılan %84.6  evrim ayarı %82.7  lojistik %87.0
+Birman / Ragdoll                      56 kanal  varsayılan %80.6  evrim ayarı %86.1  lojistik %87.7
+Birman / Ragdoll                     128 kanal  varsayılan %76.4  evrim ayarı %85.1  lojistik %86.9
+Birman / Ragdoll                     256 kanal  varsayılan %64.6  evrim ayarı %74.5  lojistik %81.4
+Birman / Ragdoll                     512 kanal  varsayılan %85.7  evrim ayarı %86.5  lojistik %86.6
+British Shorthair / Russian Blue      56 kanal  varsayılan %85.5  evrim ayarı %91.2  lojistik %92.6
+British Shorthair / Russian Blue     128 kanal  varsayılan %80.2  evrim ayarı %89.8  lojistik %93.4
+British Shorthair / Russian Blue     256 kanal  varsayılan %68.7  evrim ayarı %80.1  lojistik %89.9
+British Shorthair / Russian Blue     512 kanal  varsayılan %88.8  evrim ayarı %90.5  lojistik %93.5
+Bengal / Egyptian Mau                 56 kanal  varsayılan %85.5  evrim ayarı %89.4  lojistik %90.2
+Bengal / Egyptian Mau                128 kanal  varsayılan %82.6  evrim ayarı %88.0  lojistik %89.8
+Bengal / Egyptian Mau                256 kanal  varsayılan %71.5  evrim ayarı %81.0  lojistik %87.3
+Bengal / Egyptian Mau                512 kanal  varsayılan %86.2  evrim ayarı %86.2  lojistik %91.2
+kedi / köpek zor mod                  56 kanal  varsayılan %75.0  evrim ayarı %67.7  lojistik %56.9
+kedi / köpek zor mod                 128 kanal  varsayılan %69.3  evrim ayarı %65.3  lojistik %56.8
+kedi / köpek zor mod                 256 kanal  varsayılan %62.7  evrim ayarı %58.8  lojistik %55.8
+kedi / köpek zor mod                 512 kanal  varsayılan %55.0  evrim ayarı %55.2  lojistik %56.3

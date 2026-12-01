@@ -1,0 +1,8 @@
+bizim   dışarıda: american pit bull terrier / staffordsh   doğrulama %81.0 -> %87.0 | görmediği çift %78.6 -> %79.7 | gördüğü çiftlerde ort. -0.2 puan
+bizim   dışarıda: Birman / Ragdoll                         doğrulama %82.9 -> %89.9 | görmediği çift %81.7 -> %81.4 | gördüğü çiftlerde ort. +0.5 puan
+bizim   dışarıda: British Shorthair / Russian Blue         doğrulama %79.9 -> %86.3 | görmediği çift %84.9 -> %84.5 | gördüğü çiftlerde ort. +0.1 puan
+bizim   dışarıda: Bengal / Egyptian Mau                    doğrulama %78.9 -> %86.3 | görmediği çift %85.3 -> %85.0 | gördüğü çiftlerde ort. -0.3 puan
+gercek  dışarıda: american pit bull terrier / staffordsh   doğrulama %78.7 -> %83.3 | görmediği çift %78.5 -> %78.4 | gördüğü çiftlerde ort. +0.6 puan
+gercek  dışarıda: Birman / Ragdoll                         doğrulama %84.6 -> %86.9 | görmediği çift %80.2 -> %79.9 | gördüğü çiftlerde ort. -0.1 puan
+gercek  dışarıda: British Shorthair / Russian Blue         doğrulama %79.9 -> %85.3 | görmediği çift %82.9 -> %83.4 | gördüğü çiftlerde ort. -0.3 puan
+gercek  dışarıda: Bengal / Egyptian Mau                    doğrulama %78.9 -> %84.6 | görmediği çift %83.7 -> %83.4 | gördüğü çiftlerde ort. -0.3 puan

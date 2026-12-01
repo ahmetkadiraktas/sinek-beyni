@@ -1,0 +1,4 @@
+bizim yapı, yeni videolarda başarı | eğitimde kullanılan eski video sayısı
+ 2250 video: başlangıç %66.4 | evrim %66.5
+ 4000 video: başlangıç %67.0 | evrim %64.2
+ 7896 video: başlangıç %67.6 | evrim %62.4

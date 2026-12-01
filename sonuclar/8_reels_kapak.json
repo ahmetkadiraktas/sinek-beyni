@@ -1,0 +1,36 @@
+{
+ "n": 9870,
+ "tohum_sayisi": 5,
+ "ozet": {
+  "bizim (ham 512)": {
+   "rastgele_ort": 0.685612968591692,
+   "rastgele_std": 0.007626427261016747,
+   "zamana_gore": 0.6697061803444783
+  },
+  "bizim (56)": {
+   "rastgele_ort": 0.6696048632218845,
+   "rastgele_std": 0.013114209065973203,
+   "zamana_gore": 0.6246200607902735
+  },
+  "lojistik (56)": {
+   "rastgele_ort": 0.7177304964539007,
+   "rastgele_std": 0.007935142552867796,
+   "zamana_gore": 0.7147922998986829
+  },
+  "SVM (56)": {
+   "rastgele_ort": 0.7233029381965552,
+   "rastgele_std": 0.009619259129822009,
+   "zamana_gore": 0.7077001013171226
+  },
+  "gerçek devre (56)": {
+   "rastgele_ort": 0.686322188449848,
+   "rastgele_std": 0.008764955928624973,
+   "zamana_gore": 0.6783181357649443
+  },
+  "lojistik (ham 512)": {
+   "rastgele_ort": 0.7199594731509625,
+   "rastgele_std": 0.00799956269226013,
+   "zamana_gore": 0.7107396149949341
+  }
+ }
+}

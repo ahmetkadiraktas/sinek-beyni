@@ -1,0 +1,8 @@
+bizim   dışarıda: american pit bull terrier / stafford   görmediği çift %79.6 -> %78.7 (lojistik %86.3) | genom: girdi 7, seyreklik 0.102, hız 0.400, dereceli 0.11, ilk 5 kanal payı 0.19
+bizim   dışarıda: Birman / Ragdoll                       görmediği çift %80.6 -> %62.8 (lojistik %87.7) | genom: girdi 4, seyreklik 0.187, hız 0.400, dereceli 0.03, ilk 5 kanal payı 0.29
+bizim   dışarıda: British Shorthair / Russian Blue       görmediği çift %85.5 -> %85.0 (lojistik %92.6) | genom: girdi 6, seyreklik 0.065, hız 0.400, dereceli 0.02, ilk 5 kanal payı 0.19
+bizim   dışarıda: Bengal / Egyptian Mau                  görmediği çift %85.5 -> %85.5 (lojistik %90.2) | genom: girdi 10, seyreklik 0.066, hız 0.363, dereceli 0.00, ilk 5 kanal payı 0.15
+gercek  dışarıda: american pit bull terrier / stafford   görmediği çift %78.5 -> %77.3 (lojistik %86.3) | genom: girdi 4, seyreklik 0.150, hız 0.400, dereceli 0.13, ilk 5 kanal payı 0.09
+gercek  dışarıda: Birman / Ragdoll                       görmediği çift %80.2 -> %66.2 (lojistik %87.7) | genom: girdi 4, seyreklik 0.165, hız 0.400, dereceli 0.08, ilk 5 kanal payı 0.09
+gercek  dışarıda: British Shorthair / Russian Blue       görmediği çift %82.9 -> %82.8 (lojistik %92.6) | genom: girdi 4, seyreklik 0.156, hız 0.400, dereceli 0.00, ilk 5 kanal payı 0.09
+gercek  dışarıda: Bengal / Egyptian Mau                  görmediği çift %83.7 -> %81.6 (lojistik %90.2) | genom: girdi 4, seyreklik 0.160, hız 0.400, dereceli 0.00, ilk 5 kanal payı 0.09

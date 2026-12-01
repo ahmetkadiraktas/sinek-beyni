@@ -1,0 +1,58 @@
+{
+  "tohum_sayisi": 20,
+  "hiz": 0.05,
+  "ozet": {
+    "tam": {
+      "1. bizim devre (rastgele)": {
+        "ort": 0.9807499999999998,
+        "std": 0.00898262211161085
+      },
+      "1. bizim devre (rastgele) + homeostaz": {
+        "ort": 0.952,
+        "std": 0.01668831926827861
+      },
+      "2. gerçek, rastgele eşleme": {
+        "ort": 0.9445,
+        "std": 0.060784455249677107
+      },
+      "2. gerçek, rastgele eşleme + homeostaz": {
+        "ort": 0.915,
+        "std": 0.05524943438624508
+      },
+      "3. gerçek, sıralı eşleme": {
+        "ort": 0.977,
+        "std": 0.010535653752852748
+      },
+      "3. gerçek, sıralı eşleme + homeostaz": {
+        "ort": 0.96975,
+        "std": 0.013273563952458295
+      }
+    },
+    "zor": {
+      "1. bizim devre (rastgele)": {
+        "ort": 0.7577499999999999,
+        "std": 0.038323458873123675
+      },
+      "1. bizim devre (rastgele) + homeostaz": {
+        "ort": 0.7595,
+        "std": 0.03506779149019797
+      },
+      "2. gerçek, rastgele eşleme": {
+        "ort": 0.6972499999999999,
+        "std": 0.03554838252297844
+      },
+      "2. gerçek, rastgele eşleme + homeostaz": {
+        "ort": 0.6894999999999999,
+        "std": 0.04283398183685471
+      },
+      "3. gerçek, sıralı eşleme": {
+        "ort": 0.73475,
+        "std": 0.035583528492829364
+      },
+      "3. gerçek, sıralı eşleme + homeostaz": {
+        "ort": 0.72725,
+        "std": 0.036002604072483436
+      }
+    }
+  }
+}

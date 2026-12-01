@@ -1,0 +1,3 @@
+glomerül temsili: en az 0.0, medyan 38.8, en çok 128.5 (en çok: DP1m, en az: VP1l+)
+tam: rastgele eşleme %94.5 | PCA1'in glomerül temsili ile başarı korelasyonu r=0.56 | sıralı eşleme %97.7 | ters eşleme %65.9
+zor: rastgele eşleme %69.7 | PCA1'in glomerül temsili ile başarı korelasyonu r=0.02 | sıralı eşleme %73.5 | ters eşleme %64.5

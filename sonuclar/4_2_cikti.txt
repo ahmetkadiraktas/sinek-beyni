@@ -1,0 +1,9 @@
+koşul                                       tam (PCA 1-56)        zor (PCA 2-57)
+rastgele (eşdeğer)                           97.9% ±1.1%         75.4% ±3.4%
+karıştırılmış gerçek                         97.3% ±1.1%         71.2% ±2.6%
+gerçek                                       94.9% ±5.7%         69.5% ±4.1%
+gerçek, eğitimsiz                            50.0% ±0.0%         50.0% ±0.0%
+gerçek, tavan (KC kodu + lojistik)           95.9% ±5.2%         76.2% ±3.4%
+gerçek (ham sinaps)                          87.2% ±14.4%         56.8% ±2.6%
+gerçek + gerçek MBON                         87.4% ±8.1%         59.2% ±4.4%
+lojistik (koku)                              99.6% ±0.4%         56.9% ±2.8%

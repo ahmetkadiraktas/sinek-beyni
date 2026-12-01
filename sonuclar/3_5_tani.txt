@@ -1,0 +1,12 @@
+karşı güçlenme       hız 0.005  tur 1  tam 98.6%  zor 76.7%
+karşı güçlenme       hız 0.005  tur 3  tam 98.5%  zor 77.5%
+karşı güçlenme       hız 0.01   tur 1  tam 98.5%  zor 76.8%
+karşı güçlenme       hız 0.01   tur 3  tam 98.4%  zor 77.4%
+karşı güçlenme       hız 0.02   tur 1  tam 98.4%  zor 75.9%
+karşı güçlenme       hız 0.02   tur 3  tam 98.2%  zor 76.8%
+yalnız zayıflatma    hız 0.005  tur 1  tam 98.6%  zor 76.7%
+yalnız zayıflatma    hız 0.005  tur 3  tam 98.5%  zor 77.7%
+yalnız zayıflatma    hız 0.01   tur 1  tam 98.5%  zor 77.3%
+yalnız zayıflatma    hız 0.01   tur 3  tam 98.4%  zor 78.5%
+yalnız zayıflatma    hız 0.02   tur 1  tam 98.5%  zor 77.9%
+yalnız zayıflatma    hız 0.02   tur 3  tam 98.6%  zor 78.8%

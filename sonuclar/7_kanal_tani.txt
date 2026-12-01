@@ -1,0 +1,7 @@
+çift | kanal | PCA, kanal başına ölçek | PCA, ortak ölçek | ham CLIP boyutları (ilk n)
+american pit b/staffordshire  | 56 | %80.0 | %79.2 | %80.0
+american pit b/staffordshire  | 128 | %74.8 | %78.7 | %79.9
+american pit b/staffordshire  | 256 | %64.4 | %77.2 | %83.4
+Birman/Ragdoll | 56 | %79.8 | %79.2 | %78.0
+Birman/Ragdoll | 128 | %77.4 | %78.4 | %83.9
+Birman/Ragdoll | 256 | %65.1 | %76.2 | %85.4

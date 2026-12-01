@@ -1,0 +1,2 @@
+bizim   yeni videolar: başlangıç %67.6 -> evrim %60.6 | genom: girdi 3, seyreklik 0.096, hız 0.276, dereceli 0.78 | puan 0.680 -> 0.707
+gercek  yeni videolar: başlangıç %67.8 -> evrim %64.9 | genom: girdi 4, seyreklik 0.118, hız 0.195, dereceli 0.77 | puan 0.684 -> 0.690

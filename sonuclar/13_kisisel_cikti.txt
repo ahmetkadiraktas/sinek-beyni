@@ -1,0 +1,550 @@
+228 Reels (55 reklam). Ayırt edilebilirlik (lojistik CV başarı): {'kayit <- kirpik': 0.6666666666666666, 'reklam <- kirpik': 0.9517874396135266, 'kayit <- tam_ekran': 0.881352657004831, 'reklam <- tam_ekran': 0.9472463768115944}
+
+ana eşik 1 (n=228, pozitif 164)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              71.9 ± 0.0     0.4       71.9 / 71.9  1.000    86.2 ± 0.9        59.0  0.010
+sinek (dengeli)    83.6 ± 0.8     4.6       60.4 / 66.2  0.010    86.0 ± 1.0        60.3  0.010
+lojistik           86.6 ± 0.6     3.7       71.2 / 72.4  0.010    86.0 ± 0.8        60.2  0.010
+çoğunluk           71.9 ± 0.0     0.4       71.9 / 71.9  1.000
+kayıt çoğunluğu    71.9 ± 0.0     0.4       71.9 / 71.9  1.000
+reklam kuralı      91.7 ± 0.0     3.3       71.9 / 71.9  0.010
+eşli sinek - lojistik: başarı -14.7 ±0.6 (önde 0/20, eşit 0); AUC +0.2 ±1.1 (önde 13/20)
+eşli sinek (dengeli) - lojistik: başarı -3.0 ±1.1 (önde 0/20, eşit 0); AUC +0.0 ±1.1 (önde 8/20)
+
+ana eşik 3 (n=228, pozitif 102)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              56.5 ± 1.7     3.9       55.2 / 56.1  0.020    68.3 ± 1.9        57.7  0.010
+sinek (dengeli)    63.8 ± 1.6     7.1       50.4 / 57.0  0.010    68.4 ± 1.9        57.1  0.010
+lojistik           63.6 ± 1.2     6.2       51.8 / 57.0  0.010    70.7 ± 1.1        57.3  0.010
+çoğunluk           55.3 ± 0.0     0.8       55.3 / 55.3  1.000
+kayıt çoğunluğu    54.7 ± 1.4     3.4       54.9 / 55.3  0.921
+reklam kuralı      68.9 ± 0.0     4.8       55.2 / 58.4  0.010
+eşli sinek - lojistik: başarı -7.1 ±1.8 (önde 0/20, eşit 0); AUC -2.5 ±2.0 (önde 2/20)
+eşli sinek (dengeli) - lojistik: başarı +0.2 ±2.0 (önde 11/20, eşit 1); AUC -2.3 ±2.0 (önde 4/20)
+
+ana eşik 5 (n=228, pozitif 77)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              66.2 ± 0.0     0.9       66.2 / 66.2  1.000    62.9 ± 2.0        59.3  0.010
+sinek (dengeli)    60.0 ± 2.7     6.7       55.8 / 61.4  0.149    65.0 ± 2.3        57.5  0.010
+lojistik           63.9 ± 1.4     4.6       64.1 / 67.1  0.495    66.5 ± 1.7        59.8  0.010
+çoğunluk           66.2 ± 0.0     0.9       66.2 / 66.2  1.000
+kayıt çoğunluğu    66.2 ± 0.0     0.9       66.2 / 66.2  1.000
+reklam kuralı      66.2 ± 0.0     0.9       66.2 / 66.2  0.970
+eşli sinek - lojistik: başarı +2.3 ±1.4 (önde 20/20, eşit 0); AUC -3.6 ±1.9 (önde 1/20)
+eşli sinek (dengeli) - lojistik: başarı -3.9 ±3.2 (önde 3/20, eşit 1); AUC -1.5 ±2.3 (önde 5/20)
+
+ana eşik 10 (n=228, pozitif 46)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              79.8 ± 0.0     0.8       79.8 / 79.8  1.000    60.1 ± 3.5        61.0  0.109
+sinek (dengeli)    69.5 ± 2.0     6.7       69.9 / 74.2  0.614    69.9 ± 3.0        61.8  0.010
+lojistik           79.8 ± 0.2     1.1       79.7 / 80.3  0.079    72.0 ± 1.6        62.6  0.010
+çoğunluk           79.8 ± 0.0     0.8       79.8 / 79.8  1.000
+kayıt çoğunluğu    79.8 ± 0.0     0.8       79.8 / 79.8  1.000
+reklam kuralı      79.8 ± 0.0     0.8       79.8 / 79.8  1.000
+eşli sinek - lojistik: başarı -0.0 ±0.2 (önde 2/20, eşit 15); AUC -11.9 ±3.0 (önde 0/20)
+eşli sinek (dengeli) - lojistik: başarı -10.4 ±2.0 (önde 0/20, eşit 0); AUC -2.1 ±2.7 (önde 4/20)
+
+reklamsiz eşik 1 (n=173, pozitif 159)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              91.9 ± 0.0     1.1       91.9 / 91.9  1.000    52.9 ± 4.4        63.0  0.386
+sinek (dengeli)    88.7 ± 1.3     3.3       87.5 / 90.2  0.277    50.3 ± 7.3        63.2  0.436
+lojistik           91.9 ± 0.0     1.1       91.9 / 91.9  1.000    47.8 ± 3.9        64.8  0.545
+çoğunluk           91.9 ± 0.0     1.1       91.9 / 91.9  1.000
+kayıt çoğunluğu    91.9 ± 0.0     1.1       91.9 / 91.9  1.000
+reklam kuralı      91.9 ± 0.0     1.1       91.9 / 91.9  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/20, eşit 20); AUC +5.1 ±3.9 (önde 18/20)
+eşli sinek (dengeli) - lojistik: başarı -3.2 ±1.3 (önde 0/20, eşit 0); AUC +2.6 ±6.2 (önde 14/20)
+
+reklamsiz eşik 3 (n=173, pozitif 102)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              59.0 ± 0.0     1.0       59.0 / 59.0  0.990    50.3 ± 3.1        59.5  0.594
+sinek (dengeli)    51.8 ± 2.8     7.9       52.5 / 59.0  0.564    48.5 ± 3.2        60.2  0.733
+lojistik           57.8 ± 2.2     5.6       56.3 / 61.9  0.337    51.5 ± 2.8        60.2  0.515
+çoğunluk           59.0 ± 0.0     1.0       59.0 / 59.0  1.000
+kayıt çoğunluğu    62.4 ± 0.0     7.9       62.1 / 62.4  0.921
+reklam kuralı      59.0 ± 0.0     1.0       59.0 / 59.0  1.000
+eşli sinek - lojistik: başarı +1.2 ±2.2 (önde 12/20, eşit 2); AUC -1.2 ±3.2 (önde 6/20)
+eşli sinek (dengeli) - lojistik: başarı -6.0 ±3.6 (önde 1/20, eşit 0); AUC -3.0 ±3.1 (önde 3/20)
+
+reklamsiz eşik 5 (n=173, pozitif 77)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              55.3 ± 0.3     1.6       55.5 / 56.6  0.743    46.8 ± 2.4        61.3  0.871
+sinek (dengeli)    49.6 ± 2.9     7.6       52.3 / 59.6  0.743    48.2 ± 2.5        60.6  0.822
+lojistik           50.9 ± 2.0     7.3       53.7 / 59.6  0.762    49.9 ± 2.6        61.4  0.743
+çoğunluk           55.5 ± 0.0     1.1       55.5 / 55.5  1.000
+kayıt çoğunluğu    64.2 ± 0.0     7.5       64.2 / 64.2  1.000
+reklam kuralı      55.5 ± 0.0     1.1       55.5 / 55.5  1.000
+eşli sinek - lojistik: başarı +4.3 ±2.0 (önde 18/20, eşit 2); AUC -3.1 ±3.0 (önde 4/20)
+eşli sinek (dengeli) - lojistik: başarı -1.4 ±2.5 (önde 5/20, eşit 1); AUC -1.7 ±3.1 (önde 7/20)
+
+reklamsiz eşik 10 (n=173, pozitif 46)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              73.4 ± 0.0     1.0       73.4 / 73.4  1.000    56.2 ± 3.8        62.9  0.396
+sinek (dengeli)    63.4 ± 3.0     8.3       62.1 / 67.1  0.366    59.3 ± 4.5        64.3  0.238
+lojistik           73.1 ± 0.9     2.6       72.9 / 74.6  0.426    62.2 ± 2.2        65.9  0.208
+çoğunluk           73.4 ± 0.0     1.0       73.4 / 73.4  1.000
+kayıt çoğunluğu    73.4 ± 0.0     1.0       73.4 / 73.4  1.000
+reklam kuralı      73.4 ± 0.0     1.0       73.4 / 73.4  1.000
+eşli sinek - lojistik: başarı +0.3 ±0.9 (önde 10/20, eşit 6); AUC -6.0 ±3.9 (önde 2/20)
+eşli sinek (dengeli) - lojistik: başarı -9.7 ±3.1 (önde 0/20, eşit 0); AUC -3.0 ±4.4 (önde 5/20)
+
+tam_ekran eşik 3 (n=228, pozitif 102)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              57.2 ± 1.5     4.2       55.2 / 56.1  0.020    68.8 ± 1.7        58.0  0.020
+sinek (dengeli)    64.0 ± 1.8     6.6       50.3 / 56.1  0.020    68.6 ± 1.5        56.4  0.020
+lojistik           62.2 ± 1.7     6.2       51.2 / 58.3  0.020    70.4 ± 1.4        59.5  0.020
+çoğunluk           55.3 ± 0.0     0.8       55.3 / 55.3  1.000
+kayıt çoğunluğu    54.7 ± 1.4     3.4       55.0 / 55.3  0.941
+reklam kuralı      68.9 ± 0.0     4.8       55.1 / 58.8  0.020
+eşli sinek - lojistik: başarı -5.0 ±2.3 (önde 0/20, eşit 0); AUC -1.5 ±1.6 (önde 4/20)
+eşli sinek (dengeli) - lojistik: başarı +1.8 ±2.1 (önde 14/20, eşit 2); AUC -1.8 ±1.4 (önde 2/20)
+
+kayit_ici 09 1 (n=85, pozitif 71)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              83.5 ± 0.0     2.4       83.5 / 83.5  1.000    68.4 ± 3.2        60.6  0.020
+sinek (dengeli)    79.8 ± 3.5     7.8       66.4 / 75.9  0.020    67.5 ± 4.9        63.3  0.039
+lojistik           85.4 ± 0.9     3.9       83.5 / 83.5  0.039    65.8 ± 3.1        68.8  0.118
+çoğunluk           83.5 ± 0.0     2.4       83.5 / 83.5  1.000
+kayıt çoğunluğu    83.5 ± 0.0     2.4       83.5 / 83.5  1.000
+reklam kuralı      87.1 ± 0.0     6.1       83.5 / 83.5  0.020
+eşli sinek - lojistik: başarı -1.9 ±0.9 (önde 0/20, eşit 4); AUC +2.6 ±3.4 (önde 15/20)
+eşli sinek (dengeli) - lojistik: başarı -5.6 ±3.6 (önde 0/20, eşit 1); AUC +1.7 ±5.0 (önde 12/20)
+
+kayit_ici 09 3 (n=85, pozitif 34)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              60.0 ± 0.0     2.4       60.0 / 61.2  0.863    53.9 ± 4.3        63.2  0.333
+sinek (dengeli)    51.7 ± 4.0    10.7       51.7 / 60.6  0.608    55.7 ± 4.5        64.1  0.294
+lojistik           62.1 ± 2.8     8.7       57.3 / 67.1  0.176    61.3 ± 3.4        65.9  0.157
+çoğunluk           60.0 ± 0.0     2.4       60.0 / 60.0  1.000
+kayıt çoğunluğu    60.0 ± 0.0     2.4       60.0 / 60.0  1.000
+reklam kuralı      60.0 ± 0.0     2.4       59.7 / 63.5  0.745
+eşli sinek - lojistik: başarı -2.1 ±2.8 (önde 4/20, eşit 1); AUC -7.4 ±3.6 (önde 0/20)
+eşli sinek (dengeli) - lojistik: başarı -10.4 ±3.9 (önde 0/20, eşit 0); AUC -5.6 ±4.2 (önde 3/20)
+
+kayit_ici 09 5 (n=85, pozitif 20)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              76.5 ± 0.0     0.0       76.5 / 76.5  1.000    46.4 ± 5.7        60.7  0.765
+sinek (dengeli)    55.5 ± 4.9    12.0       60.4 / 67.7  0.765    50.4 ± 6.6        66.8  0.608
+lojistik           76.5 ± 0.0     0.0       76.2 / 77.1  0.765    55.8 ± 3.6        67.0  0.431
+çoğunluk           76.5 ± 0.0     0.0       76.5 / 76.5  1.000
+kayıt çoğunluğu    76.5 ± 0.0     0.0       76.5 / 76.5  1.000
+reklam kuralı      76.5 ± 0.0     0.0       76.4 / 76.5  0.961
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/20, eşit 20); AUC -9.4 ±6.6 (önde 1/20)
+eşli sinek (dengeli) - lojistik: başarı -21.0 ±4.9 (önde 0/20, eşit 0); AUC -5.5 ±6.6 (önde 7/20)
+
+kayit_ici 09 10: atlandı (azınlık sınıfı < kat sayısı; n=85, pozitif 2)
+
+kayit_ici 11 1 (n=143, pozitif 93)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              65.2 ± 0.3     1.8       65.0 / 65.0  0.020    90.9 ± 0.8        59.6  0.020
+sinek (dengeli)    86.6 ± 1.8     5.9       54.0 / 60.9  0.020    91.0 ± 0.8        58.8  0.020
+lojistik           87.4 ± 0.5     5.6       63.1 / 66.4  0.020    91.4 ± 0.5        59.2  0.020
+çoğunluk           65.0 ± 0.0     1.6       65.0 / 65.0  1.000
+kayıt çoğunluğu    65.0 ± 0.0     1.6       65.0 / 65.0  1.000
+reklam kuralı      94.4 ± 0.0     3.2       64.8 / 65.0  0.020
+eşli sinek - lojistik: başarı -22.2 ±0.6 (önde 0/20, eşit 0); AUC -0.5 ±0.9 (önde 7/20)
+eşli sinek (dengeli) - lojistik: başarı -0.8 ±1.7 (önde 5/20, eşit 5); AUC -0.4 ±0.9 (önde 4/20)
+
+kayit_ici 11 3 (n=143, pozitif 68)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              70.4 ± 2.4     7.4       51.9 / 57.7  0.020    77.1 ± 1.9        59.8  0.020
+sinek (dengeli)    71.3 ± 2.1     7.1       50.6 / 58.5  0.020    77.1 ± 1.8        59.2  0.020
+lojistik           71.2 ± 1.8     7.7       50.9 / 58.7  0.020    77.4 ± 1.4        60.8  0.020
+çoğunluk           52.4 ± 0.0     0.9       52.4 / 52.4  1.000
+kayıt çoğunluğu    52.4 ± 0.0     0.9       52.4 / 52.4  1.000
+reklam kuralı      78.3 ± 0.0     6.0       51.4 / 57.0  0.020
+eşli sinek - lojistik: başarı -0.7 ±2.4 (önde 8/20, eşit 1); AUC -0.3 ±2.0 (önde 11/20)
+eşli sinek (dengeli) - lojistik: başarı +0.2 ±2.0 (önde 7/20, eşit 2); AUC -0.3 ±2.0 (önde 11/20)
+
+kayit_ici 11 5 (n=143, pozitif 57)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              59.9 ± 0.6     1.7       60.1 / 60.1  0.980    74.7 ± 1.8        59.4  0.020
+sinek (dengeli)    67.8 ± 1.9     7.5       51.7 / 57.3  0.020    75.2 ± 1.7        61.3  0.020
+lojistik           65.1 ± 2.1     6.9       57.1 / 62.2  0.039    75.0 ± 1.4        60.4  0.020
+çoğunluk           60.1 ± 0.0     1.3       60.1 / 60.1  1.000
+kayıt çoğunluğu    60.1 ± 0.0     1.3       60.1 / 60.1  1.000
+reklam kuralı      70.6 ± 0.0     6.7       59.9 / 60.1  0.020
+eşli sinek - lojistik: başarı -5.3 ±2.2 (önde 0/20, eşit 0); AUC -0.2 ±1.8 (önde 9/20)
+eşli sinek (dengeli) - lojistik: başarı +2.6 ±1.7 (önde 18/20, eşit 2); AUC +0.3 ±1.6 (önde 10/20)
+
+kayit_ici 11 10 (n=143, pozitif 44)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              69.2 ± 0.0     1.2       69.2 / 69.2  1.000    69.4 ± 2.7        59.4  0.020
+sinek (dengeli)    64.5 ± 2.4     8.2       56.6 / 62.6  0.039    72.2 ± 2.7        58.6  0.020
+lojistik           71.0 ± 1.2     4.0       68.4 / 71.0  0.078    73.7 ± 1.5        59.6  0.020
+çoğunluk           69.2 ± 0.0     1.2       69.2 / 69.2  1.000
+kayıt çoğunluğu    69.2 ± 0.0     1.2       69.2 / 69.2  1.000
+reklam kuralı      69.2 ± 0.0     1.2       69.2 / 69.2  0.980
+eşli sinek - lojistik: başarı -1.7 ±1.2 (önde 1/20, eşit 2); AUC -4.3 ±2.7 (önde 1/20)
+eşli sinek (dengeli) - lojistik: başarı -6.4 ±2.3 (önde 0/20, eşit 0); AUC -1.5 ±2.9 (önde 5/20)
+
+kayitlar_arasi 09->11 1 (n=143, pozitif 93)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              65.0 ± 0.0               65.0 / 65.0  1.000    84.8 ± 2.1        58.5  0.010
+sinek (dengeli)    78.9 ± 2.5               58.0 / 64.3  0.010    81.9 ± 1.5        59.4  0.010
+lojistik           65.0 ± 0.0               65.0 / 65.0  1.000    82.9 ± 0.0        57.7  0.010
+çoğunluk           65.0 ± 0.0               65.0 / 65.0  1.000
+kayıt çoğunluğu    65.0 ± 0.0               65.0 / 65.0  1.000
+reklam kuralı      94.4 ± 0.0               65.0 / 65.0  0.010
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC +1.8 ±2.1 (önde 8/10)
+eşli sinek (dengeli) - lojistik: başarı +13.8 ±2.5 (önde 10/10, eşit 0); AUC -1.0 ±1.5 (önde 3/10)
+
+kayitlar_arasi 09->11 3 (n=143, pozitif 68)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              52.4 ± 0.0               52.5 / 52.4  1.000    58.9 ± 3.5        56.8  0.030
+sinek (dengeli)    56.4 ± 2.9               49.6 / 55.3  0.050    62.8 ± 3.1        55.6  0.010
+lojistik           52.4 ± 0.0               51.7 / 56.0  0.515    64.1 ± 0.0        56.1  0.010
+çoğunluk           52.4 ± 0.0               52.4 / 52.4  1.000
+kayıt çoğunluğu    52.4 ± 0.0               52.4 / 52.4  1.000
+reklam kuralı      52.4 ± 0.0               52.0 / 53.9  0.871
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -5.2 ±3.5 (önde 1/10)
+eşli sinek (dengeli) - lojistik: başarı +3.9 ±2.9 (önde 8/10, eşit 1); AUC -1.3 ±3.1 (önde 3/10)
+
+kayitlar_arasi 09->11 5 (n=143, pozitif 57)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              60.1 ± 0.0               60.1 / 60.1  1.000    41.4 ± 3.8        56.7  0.990
+sinek (dengeli)    57.1 ± 3.0               53.3 / 59.4  0.188    53.8 ± 3.6        56.9  0.208
+lojistik           60.1 ± 0.0               60.1 / 60.1  0.960    56.0 ± 0.0        57.0  0.089
+çoğunluk           60.1 ± 0.0               60.1 / 60.1  1.000
+kayıt çoğunluğu    60.1 ± 0.0               60.1 / 60.1  1.000
+reklam kuralı      60.1 ± 0.0               60.1 / 60.1  0.990
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -14.6 ±3.8 (önde 0/10)
+eşli sinek (dengeli) - lojistik: başarı -3.0 ±3.0 (önde 2/10, eşit 1); AUC -2.2 ±3.6 (önde 2/10)
+
+kayitlar_arasi 09->11 10 (n=143, pozitif 44)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              69.2 ± 0.0               69.2 / 69.2  1.000    35.7 ± 1.9        58.5  1.000
+sinek (dengeli)    68.9 ± 0.3               68.9 / 69.3  0.673    39.8 ± 3.6        57.2  0.990
+lojistik           69.2 ± 0.0               69.2 / 69.2  1.000    43.1 ± 0.0        58.0  0.941
+çoğunluk           69.2 ± 0.0               69.2 / 69.2  1.000
+kayıt çoğunluğu    69.2 ± 0.0               69.2 / 69.2  1.000
+reklam kuralı      69.2 ± 0.0               69.2 / 69.2  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -7.4 ±1.9 (önde 0/10)
+eşli sinek (dengeli) - lojistik: başarı -0.3 ±0.3 (önde 0/10, eşit 5); AUC -3.4 ±3.6 (önde 3/10)
+
+kayitlar_arasi 11->09 1 (n=85, pozitif 71)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              83.5 ± 0.0               83.5 / 83.5  1.000    71.5 ± 1.9        66.4  0.020
+sinek (dengeli)    75.6 ± 2.2               58.5 / 69.5  0.010    71.4 ± 2.3        64.7  0.010
+lojistik           83.5 ± 0.0               78.7 / 82.4  0.050    72.5 ± 0.0        61.5  0.010
+çoğunluk           83.5 ± 0.0               83.5 / 83.5  1.000
+kayıt çoğunluğu    83.5 ± 0.0               83.5 / 83.5  1.000
+reklam kuralı      87.1 ± 0.0               83.5 / 83.5  0.010
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -1.0 ±1.9 (önde 3/10)
+eşli sinek (dengeli) - lojistik: başarı -7.9 ±2.2 (önde 0/10, eşit 0); AUC -1.1 ±2.3 (önde 2/10)
+
+kayitlar_arasi 11->09 3 (n=85, pozitif 34)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              52.8 ± 3.1               57.4 / 62.4  0.901    55.4 ± 2.4        59.1  0.139
+sinek (dengeli)    51.4 ± 3.4               49.6 / 58.8  0.406    55.4 ± 2.6        59.6  0.139
+lojistik           55.3 ± 0.0               51.0 / 60.0  0.248    54.9 ± 0.0        58.7  0.208
+çoğunluk           60.0 ± 0.0               60.0 / 60.0  1.000
+kayıt çoğunluğu    60.0 ± 0.0               60.0 / 60.0  1.000
+reklam kuralı      52.9 ± 0.0               57.3 / 61.2  0.851
+eşli sinek - lojistik: başarı -2.5 ±3.1 (önde 2/10, eşit 0); AUC +0.5 ±2.4 (önde 5/10)
+eşli sinek (dengeli) - lojistik: başarı -3.9 ±3.4 (önde 2/10, eşit 0); AUC +0.5 ±2.6 (önde 5/10)
+
+kayitlar_arasi 11->09 5 (n=85, pozitif 20)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              76.0 ± 0.8               76.5 / 76.5  1.000    49.5 ± 2.6        60.4  0.505
+sinek (dengeli)    45.3 ± 3.8               54.7 / 68.2  0.901    50.3 ± 3.0        62.1  0.475
+lojistik           60.0 ± 0.0               67.4 / 74.1  0.950    50.6 ± 0.0        58.6  0.465
+çoğunluk           76.5 ± 0.0               76.5 / 76.5  1.000
+kayıt çoğunluğu    76.5 ± 0.0               76.5 / 76.5  1.000
+reklam kuralı      36.5 ± 0.0               76.2 / 76.5  1.000
+eşli sinek - lojistik: başarı +16.0 ±0.8 (önde 10/10, eşit 0); AUC -1.2 ±2.6 (önde 3/10)
+eşli sinek (dengeli) - lojistik: başarı -14.7 ±3.8 (önde 0/10, eşit 0); AUC -0.3 ±3.0 (önde 4/10)
+
+kayitlar_arasi 11->09 10 (n=85, pozitif 2)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              97.6 ± 0.0               97.6 / 97.6  1.000    31.7 ±12.0        82.0  0.832
+sinek (dengeli)    46.7 ± 3.6               67.1 / 81.2  0.960    29.6 ±10.6        77.9  0.832
+lojistik           90.6 ± 0.0               95.1 / 97.6  0.970    29.5 ± 0.0        86.8  0.851
+çoğunluk           97.6 ± 0.0               97.6 / 97.6  1.000
+kayıt çoğunluğu    97.6 ± 0.0               97.6 / 97.6  1.000
+reklam kuralı      97.6 ± 0.0               97.6 / 97.6  1.000
+eşli sinek - lojistik: başarı +7.1 ±0.0 (önde 10/10, eşit 0); AUC +2.2 ±12.0 (önde 6/10)
+eşli sinek (dengeli) - lojistik: başarı -43.9 ±3.6 (önde 0/10, eşit 0); AUC +0.1 ±10.6 (önde 4/10)
+
+zamana_gore eşik 1 (n=46, pozitif 33)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              71.7 ± 0.0               65.5 / 73.9  0.168    89.9 ± 1.3        65.1  0.010
+sinek (dengeli)    87.6 ± 2.0               57.1 / 69.6  0.010    90.1 ± 1.8        66.3  0.010
+lojistik           82.6 ± 0.0               64.7 / 74.0  0.010    90.4 ± 0.0        67.7  0.010
+çoğunluk           71.7 ± 0.0               65.5 / 73.9  0.168
+kayıt çoğunluğu    71.7 ± 0.0               65.5 / 73.9  0.168
+reklam kuralı      93.5 ± 0.0               65.5 / 73.9  0.010
+eşli sinek - lojistik: başarı -10.9 ±0.0 (önde 0/10, eşit 0); AUC -0.5 ±1.3 (önde 3/10)
+eşli sinek (dengeli) - lojistik: başarı +5.0 ±2.0 (önde 9/10, eşit 1); AUC -0.3 ±1.8 (önde 4/10)
+
+zamana_gore eşik 3 (n=46, pozitif 22)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              54.6 ± 2.5               52.3 / 60.9  0.327    68.4 ± 3.8        62.5  0.020
+sinek (dengeli)    65.0 ± 2.7               49.7 / 63.0  0.040    67.8 ± 2.9        63.2  0.040
+lojistik           63.0 ± 0.0               49.6 / 60.9  0.050    66.1 ± 0.0        63.1  0.040
+çoğunluk           52.2 ± 0.0               52.7 / 63.0  0.653
+kayıt çoğunluğu    52.2 ± 0.0               47.8 / 56.5  0.436
+reklam kuralı      73.9 ± 0.0               51.6 / 61.0  0.010
+eşli sinek - lojistik: başarı -8.5 ±2.5 (önde 0/10, eşit 0); AUC +2.3 ±3.8 (önde 7/10)
+eşli sinek (dengeli) - lojistik: başarı +2.0 ±2.7 (önde 7/10, eşit 2); AUC +1.7 ±2.9 (önde 7/10)
+
+zamana_gore eşik 5 (n=46, pozitif 19)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              58.7 ± 0.0               60.7 / 69.6  0.733    65.1 ± 4.4        63.8  0.059
+sinek (dengeli)    60.4 ± 3.3               53.0 / 63.2  0.178    63.0 ± 3.5        64.3  0.069
+lojistik           60.9 ± 0.0               58.6 / 67.4  0.446    64.7 ± 0.0        61.3  0.020
+çoğunluk           58.7 ± 0.0               60.7 / 69.6  0.733
+kayıt çoğunluğu    58.7 ± 0.0               60.7 / 69.6  0.733
+reklam kuralı      58.7 ± 0.0               60.7 / 69.6  0.733
+eşli sinek - lojistik: başarı -2.2 ±0.0 (önde 0/10, eşit 0); AUC +0.4 ±4.4 (önde 4/10)
+eşli sinek (dengeli) - lojistik: başarı -0.4 ±3.3 (önde 4/10, eşit 3); AUC -1.7 ±3.5 (önde 3/10)
+
+zamana_gore eşik 10 (n=46, pozitif 13)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              71.7 ± 0.0               69.3 / 76.1  0.446    67.0 ± 4.2        65.8  0.040
+sinek (dengeli)    65.4 ± 5.4               62.5 / 73.9  0.347    69.5 ± 3.7        66.2  0.040
+lojistik           71.7 ± 0.0               69.3 / 76.1  0.446    70.9 ± 0.0        63.7  0.030
+çoğunluk           71.7 ± 0.0               69.3 / 76.1  0.446
+kayıt çoğunluğu    71.7 ± 0.0               69.3 / 76.1  0.446
+reklam kuralı      71.7 ± 0.0               69.3 / 76.1  0.446
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -3.9 ±4.2 (önde 3/10)
+eşli sinek (dengeli) - lojistik: başarı -6.3 ±5.4 (önde 1/10, eşit 2); AUC -1.4 ±3.7 (önde 3/10)
+
+reklamsiz_kayit_ici 09 1 (n=74, pozitif 67)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              90.5 ± 0.0     3.2       90.5 / 90.5  1.000    54.6 ± 7.6        62.5  0.255
+sinek (dengeli)    80.4 ± 3.4     8.8       78.5 / 85.1  0.314    54.7 ±10.4        72.8  0.392
+lojistik           90.5 ± 0.0     3.2       90.5 / 90.5  1.000    50.4 ± 4.6        76.3  0.392
+çoğunluk           90.5 ± 0.0     3.2       90.5 / 90.5  1.000
+kayıt çoğunluğu    90.5 ± 0.0     3.2       90.5 / 90.5  1.000
+reklam kuralı      90.5 ± 0.0     3.2       90.5 / 90.5  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/20, eşit 20); AUC +4.2 ±5.7 (önde 17/20)
+eşli sinek (dengeli) - lojistik: başarı -10.1 ±3.4 (önde 0/20, eşit 0); AUC +4.3 ±7.8 (önde 13/20)
+
+reklamsiz_kayit_ici 09 3 (n=74, pozitif 34)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              53.3 ± 3.8     7.5       53.5 / 61.6  0.471    48.3 ± 6.0        61.7  0.569
+sinek (dengeli)    49.9 ± 4.8    12.9       50.2 / 60.8  0.510    49.0 ± 5.6        63.5  0.490
+lojistik           59.6 ± 5.6    10.8       50.9 / 60.9  0.078    55.2 ± 4.2        61.1  0.314
+çoğunluk           54.1 ± 0.0     1.5       54.1 / 54.1  1.000
+kayıt çoğunluğu    54.1 ± 0.0     1.5       54.1 / 54.1  1.000
+reklam kuralı      54.1 ± 0.0     1.5       54.1 / 54.1  1.000
+eşli sinek - lojistik: başarı -6.3 ±5.8 (önde 3/20, eşit 0); AUC -6.9 ±4.9 (önde 2/20)
+eşli sinek (dengeli) - lojistik: başarı -9.7 ±7.2 (önde 2/20, eşit 1); AUC -6.2 ±4.9 (önde 2/20)
+
+reklamsiz_kayit_ici 09 5 (n=74, pozitif 20)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              73.0 ± 0.0     0.8       73.0 / 73.0  1.000    50.0 ± 7.7        65.2  0.431
+sinek (dengeli)    54.0 ± 4.5    12.5       56.3 / 67.6  0.608    50.6 ± 7.0        67.2  0.471
+lojistik           72.9 ± 0.3     1.0       72.8 / 73.0  0.863    53.7 ± 4.7        70.1  0.373
+çoğunluk           73.0 ± 0.0     0.8       73.0 / 73.0  1.000
+kayıt çoğunluğu    73.0 ± 0.0     0.8       73.0 / 73.0  1.000
+reklam kuralı      73.0 ± 0.0     0.8       73.0 / 73.0  1.000
+eşli sinek - lojistik: başarı +0.1 ±0.3 (önde 1/20, eşit 19); AUC -3.7 ±6.5 (önde 7/20)
+eşli sinek (dengeli) - lojistik: başarı -18.9 ±4.5 (önde 0/20, eşit 0); AUC -3.1 ±6.1 (önde 7/20)
+
+reklamsiz_kayit_ici 09 10: atlandı (azınlık sınıfı < kat sayısı; n=74, pozitif 2)
+
+reklamsiz_kayit_ici 11 1 (n=99, pozitif 92)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              92.9 ± 0.0     2.3       92.9 / 92.9  1.000    48.0 ± 6.4        67.3  0.490
+sinek (dengeli)    88.8 ± 1.5     4.9       86.5 / 90.5  0.294    48.3 ± 8.4        70.4  0.431
+lojistik           92.9 ± 0.0     2.3       92.9 / 92.9  1.000    45.6 ± 3.2        70.2  0.627
+çoğunluk           92.9 ± 0.0     2.3       92.9 / 92.9  1.000
+kayıt çoğunluğu    92.9 ± 0.0     2.3       92.9 / 92.9  1.000
+reklam kuralı      92.9 ± 0.0     2.3       92.9 / 92.9  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/20, eşit 20); AUC +2.3 ±6.9 (önde 14/20)
+eşli sinek (dengeli) - lojistik: başarı -4.1 ±1.5 (önde 0/20, eşit 0); AUC +2.6 ±8.8 (önde 13/20)
+
+reklamsiz_kayit_ici 11 3 (n=99, pozitif 68)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              68.7 ± 0.0     1.2       68.7 / 68.7  1.000    54.1 ± 5.7        60.7  0.275
+sinek (dengeli)    57.0 ± 4.7    11.5       55.2 / 60.2  0.373    51.2 ± 4.9        60.6  0.510
+lojistik           68.0 ± 0.8     2.3       67.5 / 69.7  0.333    53.3 ± 3.4        64.2  0.392
+çoğunluk           68.7 ± 0.0     1.2       68.7 / 68.7  1.000
+kayıt çoğunluğu    68.7 ± 0.0     1.2       68.7 / 68.7  1.000
+reklam kuralı      68.7 ± 0.0     1.2       68.7 / 68.7  1.000
+eşli sinek - lojistik: başarı +0.7 ±0.8 (önde 11/20, eşit 8); AUC +0.8 ±6.2 (önde 11/20)
+eşli sinek (dengeli) - lojistik: başarı -11.0 ±4.8 (önde 0/20, eşit 0); AUC -2.1 ±5.9 (önde 5/20)
+
+reklamsiz_kayit_ici 11 5 (n=99, pozitif 57)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              57.7 ± 0.4     2.2       57.5 / 58.6  0.098    49.4 ± 6.6        62.4  0.529
+sinek (dengeli)    51.3 ± 5.1    12.2       50.8 / 59.7  0.471    49.7 ± 6.3        61.2  0.510
+lojistik           54.2 ± 3.0     7.2       54.7 / 63.2  0.529    50.7 ± 4.0        60.5  0.529
+çoğunluk           57.6 ± 0.0     1.6       57.6 / 57.6  1.000
+kayıt çoğunluğu    57.6 ± 0.0     1.6       57.6 / 57.6  1.000
+reklam kuralı      57.6 ± 0.0     1.6       57.6 / 57.6  1.000
+eşli sinek - lojistik: başarı +3.5 ±3.0 (önde 16/20, eşit 2); AUC -1.4 ±4.4 (önde 6/20)
+eşli sinek (dengeli) - lojistik: başarı -2.9 ±5.7 (önde 5/20, eşit 1); AUC -1.0 ±4.3 (önde 7/20)
+
+reklamsiz_kayit_ici 11 10 (n=99, pozitif 44)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              55.5 ± 1.1     3.1       55.7 / 59.1  0.529    49.9 ± 6.7        59.8  0.569
+sinek (dengeli)    50.7 ± 5.6    10.4       51.7 / 59.6  0.569    50.7 ± 6.7        59.9  0.510
+lojistik           54.6 ± 3.4    10.0       52.7 / 58.6  0.294    52.1 ± 2.7        60.5  0.314
+çoğunluk           55.6 ± 0.0     2.1       55.6 / 55.6  1.000
+kayıt çoğunluğu    55.6 ± 0.0     2.1       55.6 / 55.6  1.000
+reklam kuralı      55.6 ± 0.0     2.1       55.6 / 55.6  1.000
+eşli sinek - lojistik: başarı +0.8 ±3.0 (önde 9/20, eşit 3); AUC -2.2 ±5.4 (önde 7/20)
+eşli sinek (dengeli) - lojistik: başarı -3.9 ±5.6 (önde 4/20, eşit 0); AUC -1.4 ±5.4 (önde 8/20)
+
+reklamsiz_kayitlar_arasi 09->11 1 (n=99, pozitif 92)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              92.9 ± 0.0               92.9 / 92.9  1.000    60.8 ± 6.8        66.7  0.188
+sinek (dengeli)    86.1 ± 2.2               82.0 / 89.9  0.267    50.7 ±10.0        67.6  0.574
+lojistik           92.9 ± 0.0               92.9 / 92.9  1.000    53.3 ± 0.0        69.6  0.485
+çoğunluk           92.9 ± 0.0               92.9 / 92.9  1.000
+kayıt çoğunluğu    92.9 ± 0.0               92.9 / 92.9  1.000
+reklam kuralı      92.9 ± 0.0               92.9 / 92.9  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC +7.5 ±6.8 (önde 10/10)
+eşli sinek (dengeli) - lojistik: başarı -6.9 ±2.2 (önde 0/10, eşit 0); AUC -2.6 ±10.0 (önde 4/10)
+
+reklamsiz_kayitlar_arasi 09->11 3 (n=99, pozitif 68)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              32.8 ± 1.4               34.3 / 39.4  0.634    43.6 ± 5.1        58.8  0.901
+sinek (dengeli)    42.3 ± 4.4               50.0 / 58.6  0.931    43.7 ± 4.8        58.7  0.901
+lojistik           31.3 ± 0.0               43.8 / 54.5  1.000    44.4 ± 0.0        61.3  0.832
+çoğunluk           31.3 ± 0.0               31.3 / 31.3  1.000
+kayıt çoğunluğu    31.3 ± 0.0               31.3 / 31.3  1.000
+reklam kuralı      31.3 ± 0.0               31.3 / 31.3  1.000
+eşli sinek - lojistik: başarı +1.5 ±1.4 (önde 8/10, eşit 1); AUC -0.8 ±5.1 (önde 4/10)
+eşli sinek (dengeli) - lojistik: başarı +11.0 ±4.4 (önde 10/10, eşit 0); AUC -0.7 ±4.8 (önde 5/10)
+
+reklamsiz_kayitlar_arasi 09->11 5 (n=99, pozitif 57)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              42.4 ± 0.0               42.4 / 42.4  1.000    43.0 ± 3.2        59.9  0.960
+sinek (dengeli)    43.2 ± 3.1               48.3 / 56.6  0.832    42.9 ± 2.0        59.8  0.941
+lojistik           42.4 ± 0.0               42.6 / 43.4  0.931    46.8 ± 0.0        58.6  0.772
+çoğunluk           42.4 ± 0.0               42.4 / 42.4  1.000
+kayıt çoğunluğu    42.4 ± 0.0               42.4 / 42.4  1.000
+reklam kuralı      42.4 ± 0.0               42.4 / 42.4  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -3.8 ±3.2 (önde 1/10)
+eşli sinek (dengeli) - lojistik: başarı +0.8 ±3.1 (önde 6/10, eşit 0); AUC -3.9 ±2.0 (önde 0/10)
+
+reklamsiz_kayitlar_arasi 09->11 10 (n=99, pozitif 44)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              55.6 ± 0.0               55.6 / 55.6  1.000    46.8 ± 2.4        59.5  0.723
+sinek (dengeli)    55.6 ± 0.5               55.5 / 56.6  0.772    43.9 ± 3.7        60.3  0.851
+lojistik           55.6 ± 0.0               55.6 / 55.6  1.000    42.7 ± 0.0        59.9  0.861
+çoğunluk           55.6 ± 0.0               55.6 / 55.6  1.000
+kayıt çoğunluğu    55.6 ± 0.0               55.6 / 55.6  1.000
+reklam kuralı      55.6 ± 0.0               55.6 / 55.6  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC +4.1 ±2.4 (önde 10/10)
+eşli sinek (dengeli) - lojistik: başarı -0.0 ±0.5 (önde 1/10, eşit 8); AUC +1.2 ±3.7 (önde 6/10)
+
+reklamsiz_kayitlar_arasi 11->09 1 (n=74, pozitif 67)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              90.5 ± 0.0               90.5 / 90.5  1.000    53.2 ± 7.3        66.4  0.396
+sinek (dengeli)    88.8 ± 1.9               86.4 / 90.5  0.267    57.4 ± 5.8        65.7  0.327
+lojistik           90.5 ± 0.0               90.5 / 90.5  1.000    51.8 ± 0.0        70.1  0.515
+çoğunluk           90.5 ± 0.0               90.5 / 90.5  1.000
+kayıt çoğunluğu    90.5 ± 0.0               90.5 / 90.5  1.000
+reklam kuralı      90.5 ± 0.0               90.5 / 90.5  1.000
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC +1.3 ±7.3 (önde 6/10)
+eşli sinek (dengeli) - lojistik: başarı -1.8 ±1.9 (önde 0/10, eşit 3); AUC +5.6 ±5.8 (önde 9/10)
+
+reklamsiz_kayitlar_arasi 11->09 3 (n=74, pozitif 34)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              45.9 ± 0.0               45.9 / 45.9  1.000    49.8 ± 4.7        60.9  0.505
+sinek (dengeli)    47.0 ± 4.3               48.8 / 56.8  0.663    45.4 ± 5.6        60.4  0.772
+lojistik           47.3 ± 0.0               46.4 / 48.6  0.426    45.4 ± 0.0        62.6  0.762
+çoğunluk           45.9 ± 0.0               45.9 / 45.9  1.000
+kayıt çoğunluğu    45.9 ± 0.0               45.9 / 45.9  1.000
+reklam kuralı      45.9 ± 0.0               45.9 / 45.9  1.000
+eşli sinek - lojistik: başarı -1.4 ±0.0 (önde 0/10, eşit 0); AUC +4.5 ±4.7 (önde 8/10)
+eşli sinek (dengeli) - lojistik: başarı -0.3 ±4.3 (önde 5/10, eşit 1); AUC +0.0 ±5.6 (önde 5/10)
+
+reklamsiz_kayitlar_arasi 11->09 5 (n=74, pozitif 20)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              27.0 ± 0.0               27.1 / 28.4  0.960    40.5 ± 2.3        65.7  0.941
+sinek (dengeli)    42.4 ± 2.9               47.8 / 60.8  0.743    38.8 ± 3.8        65.2  0.950
+lojistik           37.8 ± 0.0               37.8 / 48.7  0.515    44.2 ± 0.0        63.5  0.832
+çoğunluk           27.0 ± 0.0               27.0 / 27.0  1.000
+kayıt çoğunluğu    27.0 ± 0.0               27.0 / 27.0  1.000
+reklam kuralı      27.0 ± 0.0               27.0 / 27.0  1.000
+eşli sinek - lojistik: başarı -10.8 ±0.0 (önde 0/10, eşit 0); AUC -3.6 ±2.3 (önde 1/10)
+eşli sinek (dengeli) - lojistik: başarı +4.6 ±2.9 (önde 10/10, eşit 0); AUC -5.4 ±3.8 (önde 1/10)
+
+reklamsiz_kayitlar_arasi 11->09 10 (n=74, pozitif 2)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              96.6 ± 1.1               96.4 / 97.3  0.594    26.2 ±14.3        84.8  0.911
+sinek (dengeli)    60.8 ± 6.0               54.3 / 67.6  0.248    26.6 ±16.9        83.4  0.891
+lojistik           82.4 ± 0.0               69.5 / 83.8  0.168    18.8 ± 0.0        80.6  0.931
+çoğunluk           97.3 ± 0.0               97.3 / 97.3  1.000
+kayıt çoğunluğu    97.3 ± 0.0               97.3 / 97.3  1.000
+reklam kuralı      97.3 ± 0.0               97.3 / 97.3  1.000
+eşli sinek - lojistik: başarı +14.2 ±1.1 (önde 10/10, eşit 0); AUC +7.4 ±14.3 (önde 6/10)
+eşli sinek (dengeli) - lojistik: başarı -21.6 ±6.0 (önde 0/10, eşit 0); AUC +7.8 ±16.9 (önde 6/10)
+
+reklamsiz_zamana_gore eşik 1 (n=35, pozitif 33)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              94.3 ± 0.0               92.8 / 97.1  0.535    63.3 ± 6.5        78.9  0.276
+sinek (dengeli)    94.3 ± 1.8               87.9 / 94.3  0.198    56.7 ±14.7        86.7  0.398
+lojistik           94.3 ± 0.0               92.8 / 97.1  0.535    69.7 ± 0.0        88.2  0.173
+çoğunluk           94.3 ± 0.0               92.8 / 97.1  0.535
+kayıt çoğunluğu    94.3 ± 0.0               92.8 / 97.1  0.535
+reklam kuralı      94.3 ± 0.0               92.8 / 97.1  0.535
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -6.4 ±6.5 (önde 1/10)
+eşli sinek (dengeli) - lojistik: başarı +0.0 ±1.8 (önde 2/10, eşit 6); AUC -13.0 ±14.7 (önde 2/10)
+
+reklamsiz_zamana_gore eşik 3 (n=35, pozitif 22)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              62.9 ± 0.0               67.8 / 77.1  0.851    49.9 ± 8.8        68.2  0.604
+sinek (dengeli)    54.3 ± 5.9               54.9 / 65.7  0.604    50.1 ± 8.2        70.4  0.594
+lojistik           57.1 ± 0.0               60.2 / 71.4  0.723    52.1 ± 0.0        70.5  0.475
+çoğunluk           62.9 ± 0.0               68.1 / 77.3  0.851
+kayıt çoğunluğu    62.9 ± 0.0               68.1 / 77.3  0.851
+reklam kuralı      62.9 ± 0.0               68.1 / 77.3  0.851
+eşli sinek - lojistik: başarı +5.7 ±0.0 (önde 10/10, eşit 0); AUC -2.2 ±8.8 (önde 4/10)
+eşli sinek (dengeli) - lojistik: başarı -2.9 ±5.9 (önde 1/10, eşit 2); AUC -2.0 ±8.2 (önde 4/10)
+
+reklamsiz_zamana_gore eşik 5 (n=35, pozitif 19)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              45.7 ± 0.0               42.7 / 54.4  0.426    44.0 ± 7.2        67.5  0.733
+sinek (dengeli)    44.9 ± 5.4               50.4 / 68.6  0.723    44.2 ± 5.9        68.5  0.723
+lojistik           48.6 ± 0.0               47.0 / 60.0  0.465    48.7 ± 0.0        69.4  0.545
+çoğunluk           45.7 ± 0.0               42.6 / 54.3  0.426
+kayıt çoğunluğu    54.3 ± 0.0               56.0 / 65.7  0.752
+reklam kuralı      45.7 ± 0.0               42.6 / 54.3  0.426
+eşli sinek - lojistik: başarı -2.9 ±0.0 (önde 0/10, eşit 0); AUC -4.6 ±7.2 (önde 3/10)
+eşli sinek (dengeli) - lojistik: başarı -3.7 ±5.4 (önde 1/10, eşit 1); AUC -4.4 ±5.9 (önde 2/10)
+
+reklamsiz_zamana_gore eşik 10 (n=35, pozitif 13)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              62.9 ± 0.0               56.3 / 68.6  0.238    55.9 ± 3.9        67.5  0.287
+sinek (dengeli)    50.9 ± 7.3               52.1 / 65.7  0.554    53.7 ± 7.0        72.6  0.337
+lojistik           62.9 ± 0.0               56.1 / 68.6  0.238    57.3 ± 0.0        67.3  0.218
+çoğunluk           62.9 ± 0.0               56.3 / 68.6  0.238
+kayıt çoğunluğu    62.9 ± 0.0               52.3 / 63.0  0.139
+reklam kuralı      62.9 ± 0.0               56.3 / 68.6  0.238
+eşli sinek - lojistik: başarı +0.0 ±0.0 (önde 0/10, eşit 10); AUC -1.4 ±3.9 (önde 4/10)
+eşli sinek (dengeli) - lojistik: başarı -12.0 ±7.3 (önde 0/10, eşit 1); AUC -3.6 ±7.0 (önde 5/10)
+
+öğrenme eğrisi (hepsi, eşik 3 sn)
+ eğitim            sinek başarı  sinek (dengeli) başarı         lojistik başarı  çoğunluk            sinek AUC  sinek (dengeli) AUC         lojistik AUC
+     20              57.5 ± 3.4              55.8 ± 3.0              59.0 ± 1.8      55.3           58.4 ± 3.5           59.0 ± 3.6           63.4 ± 2.5
+     40              57.1 ± 2.6              57.7 ± 2.6              59.6 ± 3.0      55.3           60.2 ± 2.2           60.6 ± 2.5           65.2 ± 1.8
+     80              57.3 ± 1.7              61.4 ± 1.4              59.8 ± 2.2      55.3           64.6 ± 1.1           65.1 ± 1.1           68.0 ± 1.6
+    120              56.5 ± 1.2              62.0 ± 2.2              61.5 ± 1.5      55.3           66.7 ± 1.7           67.4 ± 2.0           69.1 ± 1.1
+    160              56.8 ± 1.6              62.5 ± 1.8              63.2 ± 1.3      55.3           67.9 ± 1.6           68.0 ± 1.5           70.3 ± 0.9
+    182              56.3 ± 0.6              63.6 ± 1.3              63.7 ± 1.0      55.3           68.3 ± 2.1           68.4 ± 2.0           70.7 ± 1.0
+
+öğrenme eğrisi (reklamsiz, eşik 3 sn)
+ eğitim            sinek başarı  sinek (dengeli) başarı         lojistik başarı  çoğunluk            sinek AUC  sinek (dengeli) AUC         lojistik AUC
+     20              59.0 ± 1.1              49.9 ± 3.6              58.3 ± 2.8      59.0           50.0 ± 4.9           50.0 ± 5.3           52.3 ± 4.0
+     40              58.7 ± 0.5              48.9 ± 2.9              57.2 ± 2.4      59.0           48.9 ± 3.6           48.8 ± 4.5           51.8 ± 4.5
+     80              58.9 ± 0.2              52.8 ± 4.3              57.3 ± 2.5      59.0           51.3 ± 4.2           50.3 ± 4.9           51.1 ± 4.3
+    120              59.0 ± 0.0              50.4 ± 3.8              58.7 ± 2.7      59.0           50.8 ± 3.8           49.1 ± 4.7           52.0 ± 3.1
+    138              59.0 ± 0.0              51.4 ± 3.4              58.3 ± 1.8      59.0           50.1 ± 3.9           48.2 ± 4.0           51.6 ± 3.5
+
+izlenen oran >= 0.30 (n=81, pozitif 42)
+kol                  başarı % kat std  karışık ort / %95      p         AUC % karışık %95      p
+sinek              51.7 ± 4.9     9.8       53.7 / 61.8  0.733    52.4 ± 5.7        66.8  0.644
+sinek (dengeli)    53.4 ± 4.7    11.6       53.4 / 63.0  0.505    53.1 ± 5.9        65.8  0.634
+lojistik           54.6 ± 3.8     9.9       53.9 / 66.7  0.465    57.0 ± 3.7        67.4  0.386
+çoğunluk           51.9 ± 0.0     2.5       51.9 / 51.9  1.000
+kayıt çoğunluğu    71.6 ± 0.0     9.5       71.6 / 71.6  1.000
+reklam kuralı      51.9 ± 0.0     2.5       51.9 / 51.9  1.000
+eşli sinek - lojistik: başarı -2.9 ±5.2 (önde 6/20, eşit 1); AUC -4.6 ±4.6 (önde 4/20)
+eşli sinek (dengeli) - lojistik: başarı -1.2 ±5.2 (önde 8/20, eşit 1); AUC -3.9 ±4.9 (önde 3/20)

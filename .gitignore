@@ -1,0 +1,29 @@
+# Ortam ve önbellek
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Gizli bilgiler
+.env
+.env.*
+*.pem
+*.key
+cookies*.txt
+
+# Veri: üçüncü taraf setler ve onlardan türeyenler yeniden dağıtılmaz (bkz. VERI.md)
+veri/
+
+# Gösterimin kendi önbelleği (fotoğraf kopyaları, yüklenen fotoğraflar, yapı önbelleği)
+gosterim/onbellek/
+
+# FlyWire bağlantılarından türeyen evrim çıktıları (FlyWire lisansı, bkz. VERI.md)
+sonuclar/evrim/*gercek*.npz
+
+# Kişisel veri ve 3D beden ortamı (bu repoda yok; yanlışlıkla eklenmesin)
+beden/
+eklenti/
+**/kisisel/
+sonuclar/13_isaretler.csv

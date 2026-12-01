@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinek Beyni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --zemin:#04050c; --panel:rgba(12,15,32,.66); --panel2:rgba(18,22,46,.82); --kenar:rgba(148,163,255,.14); --kenar2:rgba(148,163,255,.28);
+    --yazi:#e6e9ff; --soluk:#8a93c2; --vurgu1:#7c5cff; --vurgu2:#2dd4ff;
+    --yaklas:#4c9bff; --kac:#ff9a3c; --pam:#34d399; --ppl1:#fb7185; --kc:#fde047; --pn:#a78bfa;
+    --iyi:#34d399; --kotu:#fb7185; --golge:0 18px 50px rgba(0,0,0,.45);
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:radial-gradient(1200px 700px at 60% 45%, #0d1230 0%, var(--zemin) 65%); color:var(--yazi);
+              font:14px/1.45 Inter,-apple-system,sans-serif; overflow:hidden; }
+  #sahne, #klasik_tuval { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .panel { position:fixed; background:var(--panel); border:1px solid var(--kenar); border-radius:16px;
+           backdrop-filter:blur(14px) saturate(1.2); box-shadow:var(--golge); }
+  .baslik-yazi { font-family:"Space Grotesk",sans-serif; }
+  button, select { font:inherit; color:var(--yazi); }
+
+  /* üst şerit */
+  #serit { top:12px; left:12px; right:12px; height:58px; display:flex; align-items:center; gap:16px; padding:0 14px; border-radius:14px; }
+  #logo { display:flex; align-items:center; gap:10px; min-width:230px; }
+  #logo b { font:700 17px/1 "Space Grotesk",sans-serif; letter-spacing:2.5px;
+            background:linear-gradient(90deg,#fff,#c4b5fd 40%,var(--vurgu2)); -webkit-background-clip:text; color:transparent; }
+  #logo small { display:block; color:var(--soluk); font-size:11px; margin-top:3px; letter-spacing:.3px; }
+  .bosluk { flex:1; }
+  .etiket { color:var(--soluk); font-size:11px; text-transform:uppercase; letter-spacing:1.2px; margin-right:6px; }
+  #gorev { background:var(--panel2); border:1px solid var(--kenar2); border-radius:10px; padding:8px 30px 8px 12px; cursor:pointer;
+           appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--soluk) 50%),linear-gradient(135deg,var(--soluk) 50%,transparent 50%);
+           background-position:calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size:5px 5px; background-repeat:no-repeat; max-width:290px; }
+  .segment { display:inline-flex; background:var(--panel2); border:1px solid var(--kenar2); border-radius:11px; padding:3px; gap:2px; }
+  .segment button { background:none; border:0; border-radius:8px; padding:6px 12px; cursor:pointer; color:var(--soluk); font-weight:500; white-space:nowrap; }
+  .segment button:hover { color:var(--yazi); }
+  .segment button.secili { background:linear-gradient(135deg,rgba(124,92,255,.85),rgba(45,212,255,.7)); color:#fff; box-shadow:0 4px 16px rgba(124,92,255,.35); }
+  .anahtar { display:inline-flex; align-items:center; gap:8px; cursor:pointer; color:var(--soluk); user-select:none; font-weight:500; }
+  .anahtar i { width:34px; height:20px; border-radius:10px; background:#2a2f52; position:relative; transition:.25s; }
+  .anahtar i::after { content:''; position:absolute; left:3px; top:3px; width:14px; height:14px; border-radius:50%; background:#aab2e0; transition:.25s; }
+  .anahtar.acik { color:var(--yazi); } .anahtar.acik i { background:linear-gradient(135deg,#f59e0b,#ef4444); }
+  .anahtar.acik i::after { left:17px; background:#fff; }
+
+  /* sol üst: deneme kartı */
+  #solsutun { position:fixed; top:82px; left:12px; width:420px; display:flex; flex-direction:column; gap:12px; align-items:flex-start; pointer-events:none; }
+  #solsutun > * { pointer-events:auto; }
+  #ust { position:relative; width:420px; padding:14px; display:flex; gap:14px; }
+  #foto { width:104px; height:104px; border-radius:12px; object-fit:cover; flex:none; border:2px solid var(--kenar2); transition:border-color .3s, box-shadow .3s; }
+  #foto.dogru { border-color:var(--iyi); box-shadow:0 0 0 4px rgba(52,211,153,.18), 0 0 28px rgba(52,211,153,.45); }
+  #foto.yanlis { border-color:var(--kotu); box-shadow:0 0 0 4px rgba(251,113,133,.18), 0 0 28px rgba(251,113,133,.45); }
+  #adimlar { display:flex; gap:4px; margin-bottom:8px; }
+  #adimlar span { flex:1; height:5px; border-radius:3px; background:#232849; transition:.3s; }
+  #adimlar span.gecti { background:#4a4f86; } #adimlar span.simdi { background:linear-gradient(90deg,var(--vurgu1),var(--vurgu2)); box-shadow:0 0 10px rgba(45,212,255,.6); }
+  #faz { font:600 15px/1.3 "Space Grotesk",sans-serif; min-height:40px; }
+  #karar { margin-top:6px; font-size:13.5px; }
+  #karar .rozet { display:inline-block; padding:1px 8px; border-radius:999px; font-weight:600; font-size:12px; margin-left:4px; }
+  .rozet.dogru { background:rgba(52,211,153,.16); color:var(--iyi); border:1px solid rgba(52,211,153,.45); }
+  .rozet.yanlis { background:rgba(251,113,133,.16); color:var(--kotu); border:1px solid rgba(251,113,133,.45); }
+  #asama { margin-top:6px; color:var(--soluk); font-size:12px; }
+  #tarif { margin-top:6px; font-size:11.5px; color:#fbbf24; display:none; }
+
+  /* CLIP makinesi */
+  #makine { width:300px; height:430px; border-radius:16px; background:var(--panel);
+            border:1px solid var(--kenar); backdrop-filter:blur(10px); box-shadow:var(--golge); transition:opacity .4s; }
+
+  /* sağ panel */
+  #sag { top:82px; right:12px; width:272px; padding:16px; max-height:calc(100vh - 170px); overflow-y:auto; scrollbar-width:thin; }
+  #skor { margin:4px 0 14px; }
+  #skor .satir { display:grid; grid-template-columns:1fr 50px 50px; align-items:center; column-gap:6px; row-gap:4px; padding:6px 7px; border-radius:8px; font-size:12px; }
+  #skor .satir .bar { grid-column:1 / -1; }
+  #skor .satir.secili { background:rgba(124,92,255,.16); box-shadow:inset 0 0 0 1px rgba(167,139,250,.45); }
+  #skor .satir.kiyas { color:var(--soluk); }
+  #skor .bar { position:relative; height:8px; border-radius:4px; background:#1e2242; overflow:hidden; }
+  #skor .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:linear-gradient(90deg,var(--vurgu1),var(--vurgu2)); }
+  #skor .satir.kiyas .bar i { background:#5b6390; }
+  #skor .bar::after { content:''; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:rgba(255,255,255,.35); }
+  #skor .yuzde { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  #skor .deney { text-align:right; font-variant-numeric:tabular-nums; color:#fbbf24; }
+  #skor .ust { display:grid; grid-template-columns:1fr 50px 50px; gap:6px; padding:0 7px 4px; font-size:10px; color:var(--soluk); text-transform:uppercase; letter-spacing:.8px; }
+  #skor_not { font-size:10.5px; color:#6f78a8; margin-top:4px; line-height:1.45; }
+  #sag h4 { margin:0 0 6px; font:600 11px "Space Grotesk",sans-serif; color:var(--soluk); text-transform:uppercase; letter-spacing:1.4px; }
+  #basari_buyuk { font:700 40px/1 "Space Grotesk",sans-serif; font-variant-numeric:tabular-nums;
+                  background:linear-gradient(90deg,#fff,#a5b4fc); -webkit-background-clip:text; color:transparent; }
+  #basari_alt { color:var(--soluk); font-size:11.5px; margin:4px 0 10px; }
+  #egri { width:100%; height:64px; display:block; margin-bottom:12px; }
+  .cubuk { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:12.5px; }
+  .cubuk span { width:52px; color:var(--soluk); } .cubuk .iz { flex:1; height:7px; border-radius:4px; background:#1e2242; overflow:hidden; }
+  .cubuk i { display:block; height:100%; border-radius:4px; transition:width .3s; }
+  #lejant { margin-top:12px; font-size:12px; color:var(--soluk); line-height:1.8; }
+  #lejant b { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:8px; vertical-align:1px; box-shadow:0 0 8px currentColor; }
+  #not { margin-top:12px; padding-top:10px; border-top:1px solid var(--kenar); font-size:10.8px; color:#6f78a8; line-height:1.5; }
+
+  /* alt kontrol paneli */
+  #alt { bottom:14px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; }
+  .dugme { white-space:nowrap; background:var(--panel2); border:1px solid var(--kenar2); border-radius:10px; padding:8px 13px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; font-weight:500; transition:.2s; }
+  .dugme:hover { border-color:rgba(167,139,250,.6); transform:translateY(-1px); }
+  .dugme.secili { background:linear-gradient(135deg,rgba(124,92,255,.85),rgba(45,212,255,.7)); border-color:transparent; }
+  .dugme svg { width:16px; height:16px; }
+  #oynat { width:42px; justify-content:center; padding:8px; background:linear-gradient(135deg,var(--vurgu1),var(--vurgu2)); border:0; box-shadow:0 6px 20px rgba(124,92,255,.45); }
+  .ayrac { width:1px; height:24px; background:var(--kenar2); }
+
+  /* doğru/yanlış parlaması */
+  #flas { position:fixed; inset:0; pointer-events:none; opacity:0; z-index:2; }
+  #flas.dogru { background:radial-gradient(ellipse at center, transparent 55%, rgba(52,211,153,.32)); animation:flas 1s ease-out; }
+  #flas.yanlis { background:radial-gradient(ellipse at center, transparent 55%, rgba(251,113,133,.36)); animation:flas 1s ease-out; }
+  @keyframes flas { 0% { opacity:0 } 15% { opacity:1 } 100% { opacity:0 } }
+
+  /* kendin test et */
+  #kendin_panel { top:82px; right:12px; bottom:84px; width:350px; padding:14px; display:none; flex-direction:column; z-index:3; }
+  #kendin_panel.acik { display:flex; } #kendin_panel.surukle { border-color:var(--vurgu2); box-shadow:0 0 0 2px rgba(45,212,255,.4), var(--golge); }
+  #kendin_panel h4 { margin:0 0 4px; font:600 12px "Space Grotesk",sans-serif; color:var(--soluk); text-transform:uppercase; letter-spacing:1.4px; }
+  .aciklama { margin:0 0 10px; font-size:12.5px; color:var(--soluk); }
+  .yukle { display:block; padding:12px; border:1.5px dashed var(--kenar2); border-radius:12px; text-align:center; font-size:12.5px; cursor:pointer; transition:.2s; }
+  .yukle:hover { border-color:var(--vurgu2); color:#fff; } .yukle input { display:none; }
+  #yukle_durum { font-size:12px; color:var(--kc); min-height:16px; margin:6px 0; }
+  #galeri { overflow-y:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding-right:2px; }
+  #galeri img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; cursor:pointer; opacity:.82; border:2px solid transparent; transition:.15s; }
+  #galeri img:hover { opacity:1; transform:scale(1.04); } #galeri img.secili { border-color:var(--vurgu2); opacity:1; }
+
+  /* sonuç kartı */
+  #kart { top:50%; left:50%; transform:translate(-50%,-50%) scale(.92); padding:26px 36px 22px; text-align:center; min-width:340px;
+          opacity:0; pointer-events:none; transition:all .4s cubic-bezier(.2,.9,.3,1.2); z-index:4; background:var(--panel2); }
+  #kart.acik { opacity:1; transform:translate(-50%,-50%) scale(1); pointer-events:auto; }
+  #kart.dogru { border-color:rgba(52,211,153,.6); box-shadow:0 0 0 1px rgba(52,211,153,.4), 0 0 60px rgba(52,211,153,.25), var(--golge); }
+  #kart.yanlis { border-color:rgba(251,113,133,.6); box-shadow:0 0 0 1px rgba(251,113,133,.4), 0 0 60px rgba(251,113,133,.25), var(--golge); }
+  #kart_karar { font:700 60px/1.05 "Space Grotesk",sans-serif; letter-spacing:3px; margin:6px 0 4px; text-shadow:0 0 34px currentColor; }
+  #kart_guven { font-size:14px; color:#c7d2fe; } #kart_gercek { margin-top:10px; font-size:15px; font-weight:600; }
+  #kart_gercek.dogru { color:var(--iyi); } #kart_gercek.yanlis { color:var(--kotu); }
+  #kart_diger { margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px; text-align:left; }
+  #kart_diger div { background:rgba(255,255,255,.04); border:1px solid var(--kenar); border-radius:8px; padding:6px 8px; color:var(--soluk); }
+  #kart_diger b { color:var(--yazi); font-weight:600; }
+  .kucuk { font-size:12px; color:var(--soluk); text-transform:uppercase; letter-spacing:1.5px; }
+  #kart_kapat { position:absolute; top:8px; right:10px; background:none; border:0; font-size:20px; color:var(--soluk); cursor:pointer; }
+
+  #yukleniyor { position:fixed; inset:0; display:grid; place-items:center; background:var(--zemin); z-index:9;
+                font:600 18px "Space Grotesk",sans-serif; color:var(--soluk); letter-spacing:1px; }
+  @media (max-width:1180px) { #makine { display:none; } }
+  @media (max-height:760px) { #makine { width:237px; height:340px; } }
+  @media (max-width:900px) { #sag { display:none; } #logo { min-width:0; } #logo small { display:none; } #solsutun, #ust { width:calc(100vw - 24px); } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="sahne"></canvas>
+<canvas id="klasik_tuval" style="display:none"></canvas>
+<div id="flas"></div>
+<div id="yukleniyor">SİNEK BEYNİ YÜKLENİYOR…</div>
+
+<header id="serit" class="panel">
+  <div id="logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="34" y2="34"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#2dd4ff"/></linearGradient></defs>
+      <circle cx="17" cy="17" r="15.5" stroke="url(#lg)" stroke-width="1.5"/><circle cx="10" cy="13" r="2.4" fill="#a78bfa"/><circle cx="12" cy="22" r="2" fill="#a78bfa"/>
+      <circle cx="18" cy="11" r="1.6" fill="#fde047"/><circle cx="19" cy="17" r="1.6" fill="#fde047"/><circle cx="17" cy="23" r="1.6" fill="#fde047"/>
+      <circle cx="25" cy="13" r="2.4" fill="#4c9bff"/><circle cx="25" cy="21" r="2.4" fill="#ff9a3c"/>
+      <path d="M10 13L18 11M10 13L19 17M12 22L19 17M12 22L17 23M18 11L25 13M19 17L25 21M17 23L25 21" stroke="url(#lg)" stroke-width=".8" opacity=".7"/></svg>
+    <div><b>SİNEK BEYNİ</b><small>meyve sineğinin öğrenme devresi · canlı deney</small></div>
+  </div>
+  <span class="etiket">görev</span><select id="gorev" title="görev"></select>
+  <div class="bosluk"></div>
+  <span class="etiket">yapı</span>
+  <div class="segment"><button id="y_sinek" class="secili">Sinek (FlyWire)</button><button id="y_bizim">Bizim devre</button></div>
+  <label class="anahtar" id="y_evrim" title="evrimin bulduğu tarifle"><i></i>Evrimli</label>
+</header>
+
+<div id="solsutun">
+<section id="ust" class="panel">
+  <img id="foto" alt="">
+  <div style="flex:1;min-width:0">
+    <div id="adimlar"><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="faz"></div>
+    <div id="karar"></div>
+    <div id="asama"></div>
+    <div id="tarif"></div>
+  </div>
+</section>
+
+<canvas id="makine"></canvas>
+</div>
+
+<aside id="sag" class="panel">
+  <h4 id="basari_baslik">Başarı</h4>
+  <div id="basari_buyuk">–</div>
+  <div id="basari_alt"></div>
+  <canvas id="egri" width="440" height="128"></canvas>
+  <h4>Doğruluk karşılaştırması</h4>
+  <div id="skor"><div class="ust"><span>beyin</span><span style="text-align:right">ekran</span><span style="text-align:right;color:#fbbf24">deney</span></div><div id="skor_satirlar"></div>
+    <div id="skor_not"></div></div>
+  <h4>Ortalama bağlantı gücü</h4>
+  <div class="cubuk"><span>yaklaş</span><div class="iz"><i id="g_yaklas" style="background:var(--yaklas)"></i></div></div>
+  <div class="cubuk"><span>kaç</span><div class="iz"><i id="g_kac" style="background:var(--kac)"></i></div></div>
+  <div id="lejant">
+    <div><b style="background:var(--pn);color:var(--pn)"></b>glomerül · koku kanalı</div>
+    <div><b style="background:var(--kc);color:var(--kc)"></b>Kenyon hücresi · yanınca parlar</div>
+    <div><b style="background:var(--yaklas);color:var(--yaklas)"></b><span id="lj_yaklas">yaklaş MBON</span></div>
+    <div><b style="background:var(--kac);color:var(--kac)"></b><span id="lj_kac">kaç MBON</span></div>
+    <div><b style="background:var(--pam);color:var(--pam)"></b>PAM dopamin · ödül</div>
+    <div><b style="background:var(--ppl1);color:var(--ppl1)"></b>PPL1 dopamin · ceza</div>
+  </div>
+  <div id="not">Sinek yapısında noktalar FlyWire'daki gerçek hücre gövdesi konumları. Atımlar aktiviteden türetilir (görsel);
+    öğrenme, bağlantı gücü ve kararlar deneydeki modelden. Fareyle döndür, tekerlekle yakınlaştır.</div>
+</aside>
+
+<nav id="alt" class="panel">
+  <button id="oynat" class="dugme" title="oynat / durdur (boşluk)"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+  <div class="segment" id="hizlar">
+    <button data-hiz="0.25">¼×</button><button data-hiz="0.5">½×</button><button data-hiz="1" class="secili">1×</button>
+    <button data-hiz="2">2×</button><button data-hiz="4">4×</button><button data-hiz="40" title="animasyonsuz">⚡</button>
+  </div>
+  <button id="teste" class="dugme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Teste geç</button>
+  <div class="ayrac"></div>
+  <button id="klasik" class="dugme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Klasik</button>
+  <button id="kendin" class="dugme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Kendin test et</button>
+</nav>
+
+<div id="kendin_panel" class="panel">
+  <h4>Kendin test et</h4>
+  <p class="aciklama">Sinek bu fotoğrafları eğitimde hiç görmedi. Birine tıkla: makineden geçsin, beyin koklasın, karar versin.</p>
+  <label class="yukle">＋ Kendi fotoğrafını seç ya da buraya sürükle<input type="file" id="dosya" accept="image/*"></label>
+  <div id="yukle_durum"></div>
+  <div id="galeri"></div>
+</div>
+
+<div id="kart" class="panel">
+  <button id="kart_kapat" title="kapat">×</button>
+  <div class="kucuk">sinek diyor ki</div>
+  <div id="kart_karar"></div>
+  <div id="kart_guven"></div>
+  <div id="kart_gercek"></div>
+  <div id="kart_diger"></div>
+</div>
+
+<script type="module" src="/web/oynatici.js"></script>
+</body>
+</html>
