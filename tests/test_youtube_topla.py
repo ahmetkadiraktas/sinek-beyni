@@ -1,4 +1,8 @@
-from youtube_topla import basliklari_degistir, kanal_url, klasor_adi, video_satiri
+import pytest
+
+pytest.importorskip("yt_dlp", reason="isteğe bağlı paket: pip install -r requirements-clip.txt")
+
+from youtube_topla import basliklari_degistir, kanal_url, klasor_adi, video_satiri  # noqa: E402
 
 
 def test_kanal_url_bicimleri():

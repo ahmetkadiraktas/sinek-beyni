@@ -24,7 +24,12 @@ let SINIF = ['kedi', 'köpek'];  // görevden: [etiket 0 = kaç, etiket 1 = yakl
 const BIYO_SURE = 0.5;
 const $ = id => document.getElementById(id);
 const faz = t => FAZ.filter(([b]) => t >= b).pop()[1];
-const al = yol => fetch(yol).then(r => { if (!r.ok) throw new Error(yol); return r.json(); });
+const al = yol => fetch(yol).then(async r => {
+  if (r.ok) return r.json();
+  const govde = await r.json().catch(() => ({}));
+  throw new Error(govde.cozum ? `${govde.hata} → ${govde.cozum}` : (govde.hata || yol));
+});
+const kacis = m => String(m).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const OYNAT_SVG = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 5l12 7-12 7z"/></svg>';
 const DURDUR_SVG = '<svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
@@ -102,7 +107,14 @@ function skorCiz() {
 // --- akış ----------------------------------------------------------------------------------------
 async function yukle() {
   const gorevler = await al('/api/gorevler');
-  $('gorev').innerHTML = gorevler.map(g => `<option value="${g.ad}">${g.baslik}</option>`).join('');
+  // Verisi olmayan görevler listede kapalı; hangi komutla açılacağı sağ panelde yazar.
+  $('gorev').innerHTML = gorevler.map(g => `<option value="${g.ad}"${g.hazir ? '' : ' disabled'}>${kacis(g.baslik)}${g.hazir ? '' : ' (veri yok)'}</option>`).join('');
+  const ilk = gorevler.find(g => g.hazir);
+  if (!ilk) { $('yukleniyor').textContent = 'Hiçbir görevin verisi yok (bkz. VERI.md)'; return; }
+  d.gorev = ilk.ad; $('gorev').value = d.gorev;
+  const eksikler = gorevler.filter(g => !g.hazir);
+  $('veri_notu').innerHTML = eksikler.length ? '<b>Veri yok, listede kapalı:</b>' + eksikler.map(g =>
+    `<div>${kacis(g.baslik)}: <code>${kacis(g.cozum)}</code></div>`).join('') : '';
   $('gorev').onchange = e => gorevDegistir(e.target.value);
   const k = await kolKur(d.kol, 0);
   kolUygula(k);
@@ -118,8 +130,14 @@ async function yukle() {
 async function gorevDegistir(gorev) {
   if (gorev === d.gorev || d.degisiyor) return;
   d.degisiyor = true; $('asama').textContent = 'görev hazırlanıyor… (ilk seferde dört kol eğitiliyor)';
+  const onceki = d.gorev;
   d.deneme = null; kartGizle(); d.gorev = gorev;
-  const eskiYapi = d.yapi, k = await kolKur(d.kol, 0);
+  let k;
+  try { k = await kolKur(d.kol, 0); }
+  catch (hata) {  // veri yok ya da sunucu hatası: eski göreve dön, nedeni göster
+    d.gorev = onceki; $('gorev').value = onceki; $('asama').textContent = hata.message; d.degisiyor = false; return;
+  }
+  const eskiYapi = d.yapi;
   kolUygula(k);
   if (k.yapi !== eskiYapi) beyin.yapiYukle(k.yapi, false);
   beyin.kcRenkleri(d.wy, d.wk); denemeBaslat(0);

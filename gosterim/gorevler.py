@@ -1,7 +1,10 @@
 """Gösterimdeki görevler: her biri deneydeki bir testin aynısı (aynı CLIP vektörleri, bölme, koku dönüşümü).
 
 Yeni görev eklemek: GOREVLER'e bir satır. Irk fotoğrafları yalnız gosterim/onbellek/ altına çıkarılır.
+Veri yoksa görev listede "hazır değil" görünür ve yüklenmeye çalışılınca VeriYok (indirme komutuyla) verir.
+Irk çiftlerinin CLIP vektörleri repoda; fotoğraflar (parquet) yoksa görev yine çalışır, resim yolu boş kalır.
 """
+import errno
 import io
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,6 +18,22 @@ REELS = Path("veri/microlens/clip.npz")
 REELS_ZIP = Path("veri/microlens/MicroLens-100k_covers.zip")
 REELS_FOTO = Path("gosterim/onbellek/microlens_foto")
 REELS_ALT_KUME = 2500  # gösterim akıcı kalsın diye; deney sonucu 9.870 videoyla (SONUCLAR.md 8)
+PETS_PARQUET = Path("veri/pets/data")
+
+# veri türü -> (gereken dosyalar, kullanıcıya gösterilecek çözüm)
+GEREKEN = {
+    "kedi_kopek": ((KEDI_KOPEK,), "python indir.py kedi-kopek"),
+    "pets": ((PETS,), "python indir.py pets"),
+    "reels": ((REELS, REELS_ZIP), "MicroLens-100k elle indirilmeli (lisansı yeniden dağıtımı yasaklıyor), bkz. VERI.md"),
+}
+
+
+class VeriYok(FileNotFoundError):
+    """Görevin verisi yok; mesaj indirme komutunu içerir. FileNotFoundError olduğu için testlerde 'atlandı' sayılır."""
+
+    def __init__(self, gorev: str, yol: Path, cozum: str):
+        super().__init__(errno.ENOENT, f"'{gorev}' görevi için veri yok: {yol}. Çözüm: {cozum}", str(yol))
+        self.gorev, self.cozum = gorev, cozum
 
 
 @dataclass(frozen=True)
@@ -40,10 +59,17 @@ GOREVLER = {
 }
 
 
+def eksik_dosya(ad: str) -> Path | None:
+    """Görevin eksik ilk dosyası; hepsi varsa None."""
+    return next((y for y in GEREKEN[GOREVLER[ad][1]][0] if not y.exists()), None)
+
+
 def _pets_fotograflari(satirlar: np.ndarray) -> tuple:
-    """Seçilen satırların fotoğraflarını önbelleğe çıkar (bir kez)."""
+    """Seçilen satırların fotoğraflarını önbelleğe çıkar (bir kez). Parquet yoksa eksik fotoğrafın yolu ''."""
     yollar = [PETS_FOTO / f"{s}.jpg" for s in satirlar]
     eksik = [s for s, y in zip(satirlar, yollar) if not y.exists()]
+    if eksik and not any(PETS_PARQUET.glob("*.parquet")):
+        return tuple(str(y) if y.exists() else "" for y in yollar)
     if eksik:
         import pyarrow.parquet as pq
         from PIL import Image
@@ -82,6 +108,9 @@ def _reels(baslik: str, ad: str) -> Gorev:
 
 def gorev_yukle(ad: str) -> Gorev:
     baslik, kaynak, ayar = GOREVLER[ad]
+    eksik = eksik_dosya(ad)
+    if eksik is not None:
+        raise VeriYok(ad, eksik, GEREKEN[kaynak][1])
     if kaynak == "reels":
         return _reels(baslik, ad)
     if kaynak == "kedi_kopek":
@@ -96,6 +125,20 @@ def gorev_yukle(ad: str) -> Gorev:
     return Gorev(ad, baslik, ayar["cift"], vektorler, etiketler, _pets_fotograflari(d["satir"][secili]))
 
 
+def gorev_hazir(ad: str) -> bool:
+    return eksik_dosya(ad) is None
+
+
 def gorev_listesi() -> list[dict]:
-    return [{"ad": ad, "baslik": b, "siniflar": list(ayar.get("cift", ayar.get("siniflar", ("kedi", "köpek"))))}
-            for ad, (b, _, ayar) in GOREVLER.items()]
+    """Görevler; hazır olmayanlarda eksik dosya ve çözüm (indirme komutu)."""
+    liste = []
+    for ad, (b, kaynak, ayar) in GOREVLER.items():
+        eksik = eksik_dosya(ad)
+        liste.append({"ad": ad, "baslik": b, "siniflar": list(ayar.get("cift", ayar.get("siniflar", ("kedi", "köpek")))),
+                      "hazir": eksik is None, "eksik": None if eksik is None else str(eksik),
+                      "cozum": None if eksik is None else GEREKEN[kaynak][1]})
+    return liste
+
+
+def ilk_hazir_gorev() -> str | None:
+    return next((ad for ad in GOREVLER if gorev_hazir(ad)), None)

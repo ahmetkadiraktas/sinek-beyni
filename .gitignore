@@ -13,17 +13,42 @@ __pycache__/
 *.key
 cookies*.txt
 
-# Veri: üçüncü taraf setler ve onlardan türeyenler yeniden dağıtılmaz (bkz. VERI.md)
-veri/
+# Veri: yalnız paylaşılabilen sayısal türevler repoda (bkz. VERI.md, veri/LICENSE-DATA.md).
+# Ham veri, fotoğraflar ve lisansı yeniden dağıtıma izin vermeyen her şey dışarıda.
+veri/*
+!veri/LICENSE-DATA.md
+!veri/pets/
+veri/pets/*
+!veri/pets/clip.npz
+!veri/kuairand/
+veri/kuairand/*
+!veri/kuairand/oduller.npz
+!veri/flywire/
+veri/flywire/*
+!veri/flywire/mb_sag.npz
+!veri/kisisel/
+veri/kisisel/*
+!veri/kisisel/OKU.md
+!veri/kisisel/clip.npz
+!veri/kisisel/reels.csv
+!veri/kisisel/dislananlar.csv
+!veri/kisisel/sablon/
+veri/kisisel/sablon/*
+!veri/kisisel/sablon/ipucu_maske.png
+!veri/kisisel/sablon/kalp_maske.png
 
-# Gösterimin kendi önbelleği (fotoğraf kopyaları, yüklenen fotoğraflar, yapı önbelleği)
-gosterim/onbellek/
+# Gösterim önbelleği: yalnız FlyWire yapı önbellekleri repoda (fotoğraf kopyaları, yüklenenler, denemeler dışarıda)
+gosterim/onbellek/*
+!gosterim/onbellek/yapi_bizim.json
+!gosterim/onbellek/yapi_gercek.json
+!gosterim/onbellek/kc_sinaps.npz
 
-# FlyWire bağlantılarından türeyen evrim çıktıları (FlyWire lisansı, bkz. VERI.md)
-sonuclar/evrim/*gercek*.npz
-
-# Kişisel veri ve 3D beden ortamı (bu repoda yok; yanlışlıkla eklenmesin)
+# Kişisel ekran kaydı ham verisi ve 3D beden ortamı (bu repoda yok; yanlışlıkla eklenmesin)
 beden/
 eklenti/
-**/kisisel/
-sonuclar/13_isaretler.csv
+veri/kisisel/proxy/
+veri/kisisel/kareler/
+veri/kisisel/ara/
+veri/kisisel/kontrol*.html
+veri/kisisel/duzeltmeler.csv
+veri/kisisel/sablon_araliklari.csv

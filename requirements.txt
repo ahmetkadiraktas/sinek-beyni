@@ -1,19 +1,11 @@
 # Python 3.12 ile denendi (3.12.15). Sürümler deneylerin koşulduğu ortamdan alındı.
-
-# Çekirdek: devre, deneyler, grafikler, testler
+# Çekirdek: devre, deneyler, testler, gösterim sunucusu ve indirme betiği. CLIP gerekmez.
 numpy==2.5.4
 pandas==3.1.0
+scipy==1.18.1
 scikit-learn==1.9.1
 matplotlib==3.11.2
 pillow==13.0.0
+pyarrow==26.0.0          # parquet okuma (veri_hazirla.py, gösterimdeki ırk fotoğrafları)
+huggingface_hub==2.4.0   # indir.py (Hugging Face veri setleri)
 pytest==9.2.0
-
-# Veri hazırlama: parquet okuma ve CLIP vektörleri (clip_cikar.py, pets_clip.py, microlens_clip.py, youtube_clip.py)
-pyarrow==26.0.0
-torch==2.15.0
-open_clip_torch==3.3.0
-huggingface_hub==2.4.0   # `hf download` komutu için (bkz. VERI.md)
-
-# İsteğe bağlı
-yt-dlp==2026.10.26       # youtube_topla.py (Deney 9 verisini toplamak için)
-pygame==2.6.1            # gosterim/eski/ (eski masaüstü görünümü)

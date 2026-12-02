@@ -18,6 +18,14 @@ from koku import KokuDonusumu, donusum_ogren, katmanli_bol
 from simulasyon import Durum, Veri, adim
 
 
+FOTO_YOK = "/web/foto-yok.svg"
+
+
+def resim_adresi(yol: str) -> str:
+    """Fotoğrafın sunucu adresi; fotoğraf yoksa (yol boş) yer tutucu."""
+    return "/foto/" + yol if yol else FOTO_YOK
+
+
 @dataclass(frozen=True)
 class Akis:
     ad: str
@@ -68,7 +76,7 @@ def akis_kur(ad: str, mb: dict, gorev: Gorev | None = None, tohum=0) -> Akis:
         durum, k = adim(veri, durum)
         degisen = np.flatnonzero((durum.devre.kc_yaklas != onceki.kc_yaklas) | (durum.devre.kc_kac != onceki.kc_kac))
         adimlar.append({
-            "n": n, "indeks": k.indeks, "resim": "/foto/" + veri.yollar[k.indeks], "etiket": k.etiket,
+            "n": n, "indeks": k.indeks, "resim": resim_adresi(veri.yollar[k.indeks]), "etiket": k.etiket,
             "egitimde": k.egitimde, "karar": k.karar, "dogru": k.karar == k.etiket,
             "yaklas": round(k.yaklas, 3), "kac": round(k.kac, 3),
             "aktif": np.flatnonzero(k.kod).tolist(), "koku": _yuvarla(veri.kokular[k.indeks]),
@@ -84,7 +92,7 @@ def akis_kur(ad: str, mb: dict, gorev: Gorev | None = None, tohum=0) -> Akis:
 def galeri(akis: Akis) -> list[dict]:
     """Sineğin eğitimde görmediği test fotoğrafları."""
     test = akis.veri.sira[akis.veri.n_egitim:]
-    return [{"indeks": int(i), "resim": "/foto/" + akis.veri.yollar[i], "etiket": int(akis.veri.etiketler[i])}
+    return [{"indeks": int(i), "resim": resim_adresi(akis.veri.yollar[i]), "etiket": int(akis.veri.etiketler[i])}
             for i in test]
 
 

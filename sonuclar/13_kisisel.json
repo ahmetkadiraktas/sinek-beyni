@@ -1164,7 +1164,7 @@
   }
  },
  "kayit_ici": {
-  "09": {
+  "kayit_1": {
    "1": {
     "n": 85,
     "pozitif": 71,
@@ -1549,7 +1549,7 @@
     "atlandi": "azınlık sınıfı < kat sayısı"
    }
   },
-  "11": {
+  "kayit_2": {
    "1": {
     "n": 143,
     "pozitif": 93,
@@ -2057,7 +2057,7 @@
   }
  },
  "kayitlar_arasi": {
-  "09->11": {
+  "kayit_1->kayit_2": {
    "1": {
     "egitim": 85,
     "test": 143,
@@ -2563,7 +2563,7 @@
     }
    }
   },
-  "11->09": {
+  "kayit_2->kayit_1": {
    "1": {
     "egitim": 143,
     "test": 85,
@@ -3577,7 +3577,7 @@
   }
  },
  "reklamsiz_kayit_ici": {
-  "09": {
+  "kayit_1": {
    "1": {
     "n": 74,
     "pozitif": 67,
@@ -3962,7 +3962,7 @@
     "atlandi": "azınlık sınıfı < kat sayısı"
    }
   },
-  "11": {
+  "kayit_2": {
    "1": {
     "n": 99,
     "pozitif": 92,
@@ -4470,7 +4470,7 @@
   }
  },
  "reklamsiz_kayitlar_arasi": {
-  "09->11": {
+  "kayit_1->kayit_2": {
    "1": {
     "egitim": 74,
     "test": 99,
@@ -4976,7 +4976,7 @@
     }
    }
   },
-  "11->09": {
+  "kayit_2->kayit_1": {
    "1": {
     "egitim": 99,
     "test": 74,

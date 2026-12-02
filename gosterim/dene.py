@@ -1,6 +1,6 @@
 """Kendi fotoğrafınla dene: iki kol 800 fotoğrafla eğitilir, senin fotoğrafların koklatılır.
 
-Kullanım (sinek-beyni klasöründen): .venv/bin/python -m gosterim.dene ~/Desktop/kopegim.jpg ~/Desktop/kedi.png
+Kullanım (depo kökünden): python -m gosterim.dene ~/Desktop/kopegim.jpg ~/Desktop/kedi.png
 Çıktı: ekrana karar tablosu, her fotoğraf için gosterim/onbellek/denemeler/<ad>.png
 """
 import argparse
@@ -70,6 +70,8 @@ def main():
     parser.add_argument("fotograflar", nargs="+")
     args = parser.parse_args()
 
+    if not Path("veri/clip.npz").exists():
+        raise SystemExit("veri/clip.npz yok: önce `python indir.py kedi-kopek` (bkz. VERI.md)")
     from clip_cikar import model_yukle, vektorler as clip_vektorleri
     veri = np.load("veri/clip.npz")
     kollar = egitilmis_kollar(veri["vektorler"], veri["etiketler"])

@@ -12,11 +12,14 @@ export function kendinKur({ sec, cik, gorev }) {
 
   async function galeriDoldur() {
     if (yuklendi) return;
+    const durum = await fetch('/api/durum').then(r => r.json()).catch(() => ({}));
+    $('clip_notu').textContent = durum.clip === false ? durum.clip_kurulum : '';
     const liste = await fetch(`/api/galeri?gorev=${gorev()}&kol=gercek`).then(r => r.json());
     $('galeri').innerHTML = '';
     for (const f of liste) {
       const img = document.createElement('img');
-      img.src = f.resim; img.loading = 'lazy'; img.title = 'sineğe göster';
+      img.src = f.resim; img.loading = 'lazy';
+      img.title = f.resim.endsWith('foto-yok.svg') ? 'fotoğraf yerelde yok (python indir.py pets); karar yine CLIP vektöründen' : 'sineğe göster';
       img.onclick = async () => {
         document.querySelectorAll('#galeri img.secili').forEach(e => e.classList.remove('secili'));
         img.classList.add('secili');

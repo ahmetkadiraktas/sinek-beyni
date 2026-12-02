@@ -1,0 +1,9 @@
+# CLIP vektörü hesaplamak için (clip_cikar.py, pets_clip.py, microlens_clip.py, youtube_clip.py, kisisel_clip.py,
+# indir.py kedi-kopek, gösterimde "kendi fotoğrafını yükle"). İlk kullanımda ~605 MB model ağırlığı iner.
+-r requirements.txt
+torch==2.15.0
+open_clip_torch==3.3.0
+
+# İsteğe bağlı
+yt-dlp==2026.10.26       # youtube_topla.py (Deney 9 verisini toplamak için)
+pygame==2.6.1            # gosterim/eski/ (eski masaüstü görünümü)

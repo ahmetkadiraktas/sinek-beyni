@@ -60,6 +60,8 @@ def test_iz_atimda_zirve_yapip_sifirlanir():
 
 
 def test_gorunum_ekransiz_bir_kare_cizer():
+    import pytest
+    pytest.importorskip("pygame", reason="isteğe bağlı paket: pip install -r requirements-clip.txt")
     os.environ["SDL_VIDEODRIVER"] = "dummy"
     from gosterim.eski.beyin_gorunumu import Gorunum
     g = Gorunum("bizim", [])

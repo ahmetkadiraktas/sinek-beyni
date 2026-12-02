@@ -79,17 +79,26 @@ def test_sunucu_uclari(akislar):
         sunucu.shutdown()
 
 
-def test_gorevler_deneyle_ayni_sonucu_verir():
-    """Zor mod ve ırk çifti: gösterimdeki akışın test başarısı deney scriptleriyle birebir (tohum 0)."""
-    import deney_irk
+def test_zor_mod_deneyle_ayni_sonucu_verir():
+    """Zor mod: gösterimdeki akışın test başarısı deney scriptiyle birebir (tohum 0)."""
     from gosterim.gorevler import gorev_yukle
     from tests.test_deney_bekcisi import IKI_KOL_ZOR
     mb = mb_yukle()
     zor = gorev_yukle("kedi-kopek-zor")
     assert ozet(akis_kur("bizim", mb, zor))["test_basari"] == IKI_KOL_ZOR[0]["1. bizim devre (rastgele)"]
     assert ozet(akis_kur("gercek", mb, zor))["test_basari"] == IKI_KOL_ZOR[0]["3. gerçek, sıralı eşleme"]
+
+
+def test_irk_cifti_deneyle_ayni_sonucu_verir():
+    """Irk çifti (indirmesiz çalışır): gösterimdeki akışın test başarısı deney_irk ile birebir (tohum 0)."""
+    import os
+
+    import deney_irk
+    from gosterim.gorevler import PETS_PARQUET, gorev_yukle
+    mb = mb_yukle()
     irk = gorev_yukle("birman-ragdoll")
     deney = deney_irk.tek_tur(mb, irk.vektorler, irk.etiketler, 0)
     assert ozet(akis_kur("bizim", mb, irk))["test_basari"] == deney["bizim devre"]
     assert ozet(akis_kur("gercek", mb, irk))["test_basari"] == deney["gerçek devre (sıralı)"]
-    assert all(__import__("os").path.exists(y) for y in irk.yollar[:5])
+    if any(PETS_PARQUET.glob("*.parquet")):  # fotoğraflar yalnız parquet indirildiyse çıkarılır
+        assert all(os.path.exists(y) for y in irk.yollar[:5])

@@ -1,10 +1,14 @@
 """Gösterim sunucusu: yalnız bu bilgisayarda (127.0.0.1) çalışır, tarayıcıya veri ve sayfa verir.
 
-Kullanım (sinek-beyni klasöründen): .venv/bin/python -m gosterim.sunucu   ->  http://127.0.0.1:8765
+Kullanım (depo kökünden): python -m gosterim.sunucu   ->  http://127.0.0.1:8765
 Model ve kararlar deney fonksiyonlarından (gosterim/sahne.py); tarayıcı yalnız çizer.
+İndirmesiz açılır: ırk çiftleri (CLIP vektörleri repoda) ve FlyWire yapısı. Kedi/köpek ve Reels görevleri verisi yoksa
+listede "veri yok" görünür, istenirse 409 ve indirme komutu döner. Kendi fotoğrafını yüklemek CLIP ister
+(torch + open_clip_torch); kurulu değilse 503 ve kurulum komutu döner.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import mimetypes
 import threading
@@ -16,7 +20,7 @@ import numpy as np
 
 from gercek_devre import mb_yukle
 from gosterim.evrimli import KOLLAR
-from gosterim.gorevler import GOREVLER, PETS_FOTO, REELS_FOTO, gorev_listesi, gorev_yukle
+from gosterim.gorevler import GOREVLER, PETS_FOTO, REELS_FOTO, VeriYok, gorev_listesi, gorev_yukle, ilk_hazir_gorev
 from gosterim.sahne import akis_kur, dene_test_fotografi, dene_vektor, galeri, ozet
 from gosterim.skor import skor
 from gosterim.yapi import yapi_al
@@ -26,6 +30,12 @@ WEB = KOK / "gosterim" / "web"
 IZINLI_FOTO = [KOK / "veri" / "kedi", KOK / "veri" / "kopek", KOK / "gosterim" / "onbellek" / "yuklenen",
                (KOK / PETS_FOTO).resolve(), (KOK / REELS_FOTO).resolve()]
 EN_BUYUK_YUKLEME = 10 * 1024 * 1024
+CLIP_KURULUM = ("kendi fotoğrafın için CLIP gerekli: pip install torch==2.15.0 open_clip_torch==3.3.0 "
+                "(ilk kullanımda ~605 MB model ağırlığı indirilir)")
+
+
+def clip_kurulu() -> bool:
+    return all(importlib.util.find_spec(m) is not None for m in ("torch", "open_clip"))
 
 
 class Sahne:
@@ -45,10 +55,15 @@ class Sahne:
     def kollar(self, gorev: str) -> dict:
         return {kol: self.akis(gorev, kol) for kol in KOLLAR}
 
-    def clip_vektoru(self, yol: Path) -> np.ndarray:
+    def clip_modeli(self):
+        """(model, ön işleme, aygıt); ilk çağrıda yüklenir (gerekirse ağırlık indirilir)."""
         if self._clip is None:
             from clip_cikar import model_yukle
             self._clip = model_yukle()
+        return self._clip
+
+    def clip_vektoru(self, yol: Path) -> np.ndarray:
+        self.clip_modeli()
         from clip_cikar import vektorler
         return vektorler(*self._clip[:2], [str(yol)], self._clip[2])[0]
 
@@ -86,7 +101,10 @@ def isleyici_kur(sahne: Sahne):
             return sahne.akis(self._gorev(q), q.get("kol", ["gercek"])[0])
 
         def _gorev(self, q):
-            return q.get("gorev", ["kedi-kopek"])[0]
+            return q.get("gorev", [ilk_hazir_gorev() or "kedi-kopek"])[0]
+
+        def _veri_yok(self, hata: VeriYok):
+            return self._json({"hata": str(hata.strerror), "eksik": hata.filename, "cozum": hata.cozum}, 409)
 
         def do_GET(self):
             u = urlparse(self.path)
@@ -101,6 +119,8 @@ def isleyici_kur(sahne: Sahne):
                     return self._dosya(guvenli_foto_yolu(u.path))
                 if u.path == "/api/gorevler":
                     return self._json(gorev_listesi())
+                if u.path == "/api/durum":
+                    return self._json({"clip": clip_kurulu(), "clip_kurulum": CLIP_KURULUM, "ilk_gorev": ilk_hazir_gorev()})
                 if u.path == "/api/ozet":
                     return self._json({ad: ozet(a) for ad, a in sahne.kollar(self._gorev(q)).items()})
                 if u.path == "/api/skor":
@@ -124,6 +144,8 @@ def isleyici_kur(sahne: Sahne):
                     a = self._akis(q)
                     return self._json(yapi_al(a.ad, a.kol.devre, sahne.mb))
                 return self._json({"hata": "bilinmeyen adres"}, 404)
+            except VeriYok as hata:
+                return self._veri_yok(hata)
             except (KeyError, ValueError) as hata:
                 return self._json({"hata": str(hata)}, 400)
 
@@ -131,6 +153,8 @@ def isleyici_kur(sahne: Sahne):
             u = urlparse(self.path)
             if u.path != "/api/yukle":
                 return self._json({"hata": "bilinmeyen adres"}, 404)
+            if not clip_kurulu():
+                return self._json({"hata": CLIP_KURULUM}, 503)
             boyut = int(self.headers.get("Content-Length", 0))
             if not 0 < boyut <= EN_BUYUK_YUKLEME:
                 return self._json({"hata": "dosya boş ya da 10 MB'tan büyük"}, 400)
@@ -142,13 +166,19 @@ def isleyici_kur(sahne: Sahne):
             yol = klasor / f"{hashlib.sha256(govde).hexdigest()[:16]}{uzanti}"
             yol.write_bytes(govde)
             try:
+                kollar = sahne.kollar(parse_qs(u.query).get("gorev", [ilk_hazir_gorev() or "kedi-kopek"])[0])
+            except VeriYok as hata:
+                return self._veri_yok(hata)
+            except KeyError as hata:
+                return self._json({"hata": str(hata)}, 400)
+            try:
+                sahne.clip_modeli()
+            except Exception as hata:  # model indirilemedi vb.: sunucu ayakta kalsın, nedeni dönsün
+                return self._json({"hata": f"CLIP modeli yüklenemedi: {hata}"}, 503)
+            try:
                 v = sahne.clip_vektoru(yol)
             except OSError:
                 return self._json({"hata": "fotoğraf açılamadı"}, 400)
-            try:
-                kollar = sahne.kollar(parse_qs(u.query).get("gorev", ["kedi-kopek"])[0])
-            except KeyError as hata:
-                return self._json({"hata": str(hata)}, 400)
             sonuc = {ad: dene_vektor(a, v) for ad, a in kollar.items()}
             return self._json({"resim": "/foto/" + str(yol.relative_to(KOK)), "kararlar": sonuc,
                                "clip": [round(float(x), 4) for x in v]})
@@ -156,10 +186,14 @@ def isleyici_kur(sahne: Sahne):
     return Isleyici
 
 
-def sahne_kur() -> Sahne:
+def sahne_kur() -> tuple[Sahne, str]:
+    """Sahne ve ilk görev: verisi olan ilk görev hazır başlar; diğerleri seçilince kurulur."""
     sahne = Sahne(mb_yukle())
-    sahne.kollar("kedi-kopek")  # ilk görev hazır başlasın; diğerleri seçilince kurulur
-    return sahne
+    ilk = ilk_hazir_gorev()
+    if ilk is None:
+        raise SystemExit("hiçbir görevin verisi yok: veri/pets/clip.npz repoda olmalı (git status), bkz. VERI.md")
+    sahne.kollar(ilk)
+    return sahne, ilk
 
 
 def main():
@@ -167,9 +201,15 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     print("sahne hazırlanıyor (dört kol eğitiliyor)...")
-    sahne = sahne_kur()
-    for ad, a in sahne.kollar("kedi-kopek").items():
+    sahne, ilk = sahne_kur()
+    print(f"ilk görev: {GOREVLER[ilk][0]}")
+    for ad, a in sahne.kollar(ilk).items():
         print(f"  {ad}: test başarısı %{100 * ozet(a)['test_basari']:.1f}")
+    for g in gorev_listesi():
+        if not g["hazir"]:
+            print(f"  veri yok, listede kapalı: {g['baslik']} -> {g['cozum']}")
+    if not clip_kurulu():
+        print(f"  not: {CLIP_KURULUM}")
     sunucu = ThreadingHTTPServer(("127.0.0.1", args.port), isleyici_kur(sahne))
     print(f"hazır: http://127.0.0.1:{args.port}  (kapatmak için ctrl+c)")
     try:

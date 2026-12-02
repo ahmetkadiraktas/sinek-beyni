@@ -115,6 +115,8 @@
   .yukle { display:block; padding:12px; border:1.5px dashed var(--kenar2); border-radius:12px; text-align:center; font-size:12.5px; cursor:pointer; transition:.2s; }
   .yukle:hover { border-color:var(--vurgu2); color:#fff; } .yukle input { display:none; }
   #yukle_durum { font-size:12px; color:var(--kc); min-height:16px; margin:6px 0; }
+  #clip_notu, #veri_notu { font-size:11.5px; color:#fbbf24; margin-top:6px; overflow-wrap:anywhere; }
+  #veri_notu code { font-size:11px; color:var(--yazi); }
   #galeri { overflow-y:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding-right:2px; }
   #galeri img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; cursor:pointer; opacity:.82; border:2px solid transparent; transition:.15s; }
   #galeri img:hover { opacity:1; transform:scale(1.04); } #galeri img.secili { border-color:var(--vurgu2); opacity:1; }
@@ -203,6 +205,7 @@
   </div>
   <div id="not">Sinek yapısında noktalar FlyWire'daki gerçek hücre gövdesi konumları. Atımlar aktiviteden türetilir (görsel);
     öğrenme, bağlantı gücü ve kararlar deneydeki modelden. Fareyle döndür, tekerlekle yakınlaştır.</div>
+  <div id="veri_notu"></div>
 </aside>
 
 <nav id="alt" class="panel">
@@ -221,6 +224,7 @@
   <h4>Kendin test et</h4>
   <p class="aciklama">Sinek bu fotoğrafları eğitimde hiç görmedi. Birine tıkla: makineden geçsin, beyin koklasın, karar versin.</p>
   <label class="yukle">＋ Kendi fotoğrafını seç ya da buraya sürükle<input type="file" id="dosya" accept="image/*"></label>
+  <div id="clip_notu"></div>
   <div id="yukle_durum"></div>
   <div id="galeri"></div>
 </div>
